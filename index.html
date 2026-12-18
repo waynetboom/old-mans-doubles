@@ -3,2683 +3,1167 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
   <title>Old Mans Doubles Young Bucks Allowed</title>
   <style>
     :root {
-      --ultra-blue: #0057B8;
-      --ultra-blue-dark: #003F8A;
-      --ultra-navy: #0B192C;
-      --ultra-teal: #00A896;
-      --ultra-teal-dark: #007F71;
-      --ultra-cyan: #00B4D8;
-      --bg-ice: #F1F6FA;
-      --card-white: #FFFFFF;
-      --slate-50: #F8FAFC;
-      --slate-100: #F1F5F9;
-      --slate-200: #E2E8F0;
-      --slate-300: #CBD5E1;
-      --slate-500: #64748B;
-      --slate-700: #334155;
-      --slate-900: #0F172A;
-      --amber-bg: #FFFBEB;
-      --amber-border: #FCD34D;
-      --amber-text: #B45309;
-      --rose-bg: #FFF1F2;
-      --rose-border: #FECDD3;
-      --rose-text: #BE123C;
-      --teal-tint: #ECFDF9;
-      --teal-border: #99F6E4;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --radius-sm: 7px;
-      --shadow-sm: 0 2px 6px rgba(11, 25, 44, 0.06);
-      --shadow-md: 0 8px 20px rgba(11, 25, 44, 0.09);
+      --navy: #0f2b5b;
+      --navy-2: #163b7a;
+      --teal: #0e7c7b;
+      --teal-light: #e6f4f4;
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --border: #d9e2ec;
+      --text: #102a43;
+      --muted: #52606d;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --shadow: 0 2px 10px rgba(15, 43, 91, 0.08);
+      --radius: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-ice);
-      color: var(--slate-900);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.45;
-      padding-bottom: 52px;
+      padding-bottom: 48px;
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
+    header {
+      background: linear-gradient(120deg, var(--navy) 0%, var(--teal) 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
     }
-
-    button {
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    button:disabled {
-      cursor: not-allowed;
-      opacity: 0.65;
-    }
-
-    /* Header */
-    .app-header {
-      background: linear-gradient(135deg, var(--ultra-navy) 0%, var(--ultra-blue) 65%, var(--ultra-teal-dark) 100%);
-      color: #FFFFFF;
-      padding: 18px 16px 20px;
-      box-shadow: var(--shadow-md);
-      border-bottom: 3px solid var(--ultra-cyan);
-      user-select: none;
-    }
-
     .header-inner {
-      max-width: 1180px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 14px;
-    }
-
-    .brand-block {
-      cursor: pointer;
-    }
-
-    .brand-block h1 {
-      font-size: clamp(1.18rem, 3vw, 1.62rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      display: flex;
       align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--ultra-teal), var(--ultra-cyan));
-      color: var(--ultra-navy);
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(0, 180, 216, 0.4);
-    }
-
-    .brand-subtitle {
-      margin-top: 4px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #BAE6FD;
-      letter-spacing: 0.01em;
-    }
-
-    .security-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mode-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-    }
-
-    .mode-pill.unlocked {
-      background: var(--ultra-teal);
-      color: #FFFFFF;
-      border: 1px solid #5EEAD4;
-    }
-
-    .mode-pill.admin-ready {
-      background: rgba(255, 255, 255, 0.14);
-      color: #E0F2FE;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .btn-header {
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.82rem;
-      font-weight: 700;
-      border: none;
-    }
-
-    .btn-unlock {
-      background: var(--ultra-cyan);
-      color: var(--ultra-navy);
-    }
-
-    .btn-unlock:hover {
-      background: #38BDF8;
-    }
-
-    .btn-lock-now {
-      background: rgba(255, 255, 255, 0.16);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
-
-    .btn-lock-now:hover {
-      background: rgba(255, 255, 255, 0.26);
-    }
-
-    /* Container */
-    .container {
-      max-width: 1180px;
-      margin: 18px auto 0;
-      padding: 0 14px;
-    }
-
-    /* Top Control Strip */
-    .top-strip {
-      background: var(--card-white);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--slate-200);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .week-nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
     }
-
-    .btn-nav {
-      background: var(--slate-100);
-      color: var(--ultra-navy);
-      border: 1px solid var(--slate-300);
-      padding: 7px 11px;
-      border-radius: var(--radius-sm);
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .btn-nav:hover {
-      background: #E0F2FE;
-      border-color: var(--ultra-blue);
-    }
-
-    .week-label-box {
-      padding: 6px 12px;
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
-      border-radius: var(--radius-sm);
-      font-weight: 800;
-      color: var(--ultra-blue-dark);
-      font-size: 0.92rem;
-    }
-
-    .organizer-tools {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-tool {
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.8rem;
-      font-weight: 700;
-      border: 1px solid var(--slate-300);
-      background: var(--slate-50);
-      color: var(--slate-700);
-    }
-
-    .btn-tool:hover:not(:disabled) {
-      background: #E0F2FE;
-      border-color: var(--ultra-blue);
-      color: var(--ultra-blue-dark);
-    }
-
-    .btn-tool.shuffle {
-      background: linear-gradient(135deg, var(--ultra-blue), var(--ultra-teal-dark));
-      color: #FFFFFF;
-      border-color: var(--ultra-blue-dark);
-    }
-
-    .btn-tool.shuffle:hover:not(:disabled) {
-      filter: brightness(1.08);
-      color: #FFFFFF;
-    }
-
-    .btn-tool.teal {
-      background: var(--teal-tint);
-      border-color: var(--teal-border);
-      color: var(--ultra-teal-dark);
-    }
-
-    .btn-tool.warn {
-      background: var(--amber-bg);
-      border-color: var(--amber-border);
-      color: var(--amber-text);
-    }
-
-    /* Calendar Reminders Strip */
-    .reminders-bar {
-      background: var(--card-white);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
-      border: 1px solid var(--slate-200);
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .reminders-title {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--ultra-navy);
+    .brand {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
     }
-
-    .cal-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.18);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
     }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+    .brand p { font-size: 0.85rem; opacity: 0.9; }
 
-    .cal-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      text-decoration: none;
-      font-size: 0.76rem;
-      font-weight: 700;
+    .sync-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
       padding: 5px 10px;
       border-radius: 999px;
-      background: var(--teal-tint);
-      color: var(--ultra-teal-dark);
-      border: 1px solid var(--teal-border);
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+    .sync-dot.offline { background: #f87171; }
+
+    .admin-btn {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .admin-btn:hover { background: rgba(255,255,255,0.3); }
+
+    .container {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .cal-chip:hover {
-      background: #CCFBF1;
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
     }
+    .card-body { padding: 16px; }
+
+    /* Date bar & Reminders */
+    .week-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+    }
+    .week-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-primary:hover { background: var(--navy-2); }
+    .btn-teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn-teal:hover { opacity: 0.92; }
+    .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+    .btn-danger { background: var(--red-bg); color: var(--red); border-color: #fecaca; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+    .date-pill {
+      background: var(--blue-bg);
+      color: var(--blue);
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+    }
+
+    .reminders-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .rem-chip {
+      text-decoration: none;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid #b6e0df;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+
+    /* Self-Service Player Bar */
+    .self-service {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e6f4f4 100%);
+      border: 1.5px solid #bae6fd;
+    }
+    .self-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    select, input[type="text"], textarea {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+    select { min-width: 210px; font-weight: 600; }
 
     /* Main Grid */
     .main-grid {
       display: grid;
       grid-template-columns: 1.45fr 1fr;
-      gap: 18px;
+      gap: 16px;
       align-items: start;
     }
-
-    @media (max-width: 960px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Session Card */
-    .session-card {
-      background: var(--card-white);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--slate-200);
-      overflow: hidden;
-      margin-bottom: 16px;
+    @media (max-width: 860px) {
+      .main-grid { grid-template-columns: 1fr; }
     }
 
     .session-header {
-      background: linear-gradient(90deg, var(--ultra-navy), var(--ultra-blue));
-      color: #FFFFFF;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--teal) 100%);
+      color: #fff;
       padding: 12px 16px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
     }
+    .session-header h2 { font-size: 1.05rem; font-weight: 800; }
+    .session-header small { opacity: 0.9; font-size: 0.78rem; }
 
-    .session-header.teal-accent {
-      background: linear-gradient(90deg, var(--ultra-navy), var(--ultra-teal-dark));
-    }
-
-    .session-title-wrap h2 {
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-
-    .session-sub {
-      font-size: 0.78rem;
-      color: #BAE6FD;
-      font-weight: 600;
-    }
-
-    .court-count-toggle {
-      display: inline-flex;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 3px;
-      border-radius: 8px;
-      gap: 4px;
-    }
-
-    .cnt-btn {
-      border: none;
-      background: transparent;
-      color: #E0F2FE;
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 6px;
-    }
-
-    .cnt-btn.active {
-      background: #FFFFFF;
-      color: var(--ultra-navy);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
-    }
-
-    .courts-wrapper {
-      padding: 14px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .court-unit {
-      border: 1.5px solid var(--slate-200);
-      border-radius: var(--radius-md);
-      background: #FFFFFF;
+    .court-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
       overflow: hidden;
     }
-
-    .court-unit.is-booked {
-      border-color: var(--ultra-teal);
-    }
-
-    .court-unit-top {
-      background: var(--slate-50);
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--slate-200);
+    .court-box:last-child { margin-bottom: 0; }
+    .court-top {
+      background: #f8fafc;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
-
-    .court-unit-label {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--ultra-navy);
-    }
-
-    .status-pill {
+    .badge {
       font-size: 0.74rem;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .badge-gray { background: #e2e8f0; color: var(--muted); }
 
-    .pill-full {
-      background: #DCFCE7;
-      color: #166534;
-      border: 1px solid #86EFAC;
-    }
-
-    .pill-needs {
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      border: 1px solid var(--amber-border);
-    }
-
-    .pill-open {
-      background: #E0F2FE;
-      color: var(--ultra-blue-dark);
-      border: 1px solid #BAE6FD;
-    }
-
-    /* Sub Rule Notice Banner */
-    .sub-rule-bar {
-      padding: 8px 12px;
-      font-size: 0.76rem;
+    .sub-ready-banner {
+      background: #ecfdf5;
+      color: #065f46;
+      font-size: 0.8rem;
       font-weight: 700;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--rose-bg);
-      color: var(--rose-text);
-      border-bottom: 1px solid var(--rose-border);
-    }
-
-    .sub-rule-bar.ready {
-      background: var(--teal-tint);
-      color: var(--ultra-teal-dark);
-      border-bottom: 1px solid var(--teal-border);
-    }
-
-    .override-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      background: #FFFFFF;
-      color: var(--rose-text);
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--rose-border);
-      cursor: pointer;
-    }
-
-    /* Booking Controls */
-    .booking-strip {
-      padding: 10px 12px;
-      background: #F8FAFC;
-      border-bottom: 1px solid var(--slate-200);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .booking-strip.booked {
-      background: var(--teal-tint);
-    }
-
-    .booking-inputs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .mini-field {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .mini-field label {
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--slate-500);
-    }
-
-    .mini-field input {
-      padding: 5px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--slate-300);
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ultra-navy);
-      width: 118px;
-      background: #FFFFFF;
-    }
-
-    .mini-field input:disabled {
-      background: var(--slate-100);
-      color: var(--slate-700);
-    }
-
-    .btn-book-toggle {
       padding: 7px 12px;
-      border-radius: 7px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      border: 1.5px solid var(--ultra-blue);
-      background: #FFFFFF;
-      color: var(--ultra-blue);
+      border-bottom: 1px solid #d1fae5;
     }
-
-    .btn-book-toggle.is-booked {
-      background: var(--ultra-teal);
-      border-color: var(--ultra-teal-dark);
-      color: #FFFFFF;
+    .court-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 9px 12px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
     }
+    .court-meta input { padding: 5px 8px; font-size: 0.8rem; width: 110px; }
 
-    /* Player Slots */
     .slot-row {
-      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      border-bottom: 1px solid var(--slate-100);
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
     }
-
-    .slot-row:last-child {
-      border-bottom: none;
-    }
-
-    .slot-row.empty {
-      background: #FAFCFF;
-      color: var(--slate-500);
-    }
-
-    .slot-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .slot-row:last-child { border-bottom: none; }
+    .slot-left { display: flex; align-items: center; gap: 10px; }
     .slot-num {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      background: var(--ultra-blue);
-      color: #FFFFFF;
-      font-size: 0.76rem;
+      background: var(--navy);
+      color: #fff;
       font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 0.8rem;
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
     }
+    .slot-num.empty { background: #e2e8f0; color: var(--muted); }
+    .player-name { font-weight: 700; font-size: 0.94rem; }
+    .player-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
 
-    .slot-row.empty .slot-num {
-      background: var(--slate-200);
-      color: var(--slate-500);
-    }
-
-    .player-name {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--ultra-navy);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .player-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 2px;
-    }
-
-    .tag {
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 4px;
-    }
-
-    .tag-either {
-      background: #E0F2FE;
-      color: var(--ultra-blue-dark);
-    }
-
-    .tag-only {
-      background: #F1F5F9;
-      color: var(--slate-700);
-    }
-
-    .tag-org {
-      background: #CCFBF1;
-      color: var(--ultra-teal-dark);
-    }
-
-    .slot-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .btn-sub-out {
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      border: 1.5px solid var(--amber-border);
-    }
-
-    .btn-sub-out:hover:not(:disabled) {
-      background: #FEF3C7;
-    }
-
-    .btn-need-sub {
-      padding: 6px 9px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      background: var(--slate-100);
-      color: var(--slate-500);
-      border: 1px dashed var(--slate-300);
-    }
-
-    .btn-force-drop {
-      padding: 6px 8px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      background: var(--rose-bg);
-      color: var(--rose-text);
-      border: 1px solid var(--rose-border);
-    }
-
-    .btn-move {
-      padding: 6px 8px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      background: #EFF6FF;
-      color: var(--ultra-blue);
-      border: 1px solid #BFDBFE;
-    }
-
-    /* Sub / Alternates Queue */
-    .sub-card {
-      background: var(--card-white);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      border: 1.5px solid var(--amber-border);
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
+    /* Sub Queue */
     .sub-header {
-      background: linear-gradient(90deg, #78350F, #B45309);
-      color: #FFFFFF;
+      background: #92400e;
+      color: #fff;
       padding: 11px 16px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-
-    .sub-header h3 {
-      font-size: 0.98rem;
-      font-weight: 800;
-    }
-
-    .sub-note-banner {
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      padding: 9px 14px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      border-bottom: 1px solid var(--amber-border);
-    }
-
-    .sub-item {
-      padding: 10px 14px;
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-bottom: 1px solid var(--slate-100);
     }
-
-    .sub-item:last-child {
-      border-bottom: none;
-    }
-
-    /* Roster Directory & Manage Drawer */
-    .panel-card {
-      background: var(--card-white);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--slate-200);
-      padding: 15px;
-      margin-bottom: 16px;
-    }
-
-    .panel-title {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--ultra-navy);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .manage-drawer {
-      background: #F8FAFC;
-      border: 1.5px solid #BFDBFE;
-      border-radius: var(--radius-sm);
-      padding: 11px;
-      margin-bottom: 12px;
-      display: none;
-    }
-
-    .manage-drawer.open {
-      display: block;
-    }
-
-    .manage-drawer-title {
+    .expand-note {
+      background: #fef3c7;
+      color: #92400e;
       font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--ultra-blue-dark);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .add-player-form {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr auto;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    @media (max-width: 520px) {
-      .add-player-form {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .add-player-form input {
-      padding: 7px 9px;
-      border-radius: 6px;
-      border: 1px solid var(--slate-300);
-      font-size: 0.82rem;
-      background: #FFFFFF;
-    }
-
-    .btn-save-player {
-      padding: 7px 12px;
-      border-radius: 6px;
-      border: none;
-      background: var(--ultra-teal);
-      color: #FFFFFF;
-      font-size: 0.8rem;
-      font-weight: 800;
-    }
-
-    .btn-save-player:hover {
-      background: var(--ultra-teal-dark);
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--slate-300);
-      font-size: 0.88rem;
-      margin-bottom: 10px;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--ultra-blue);
-    }
-
-    .roster-list {
-      max-height: 380px;
-      overflow-y: auto;
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-sm);
-    }
-
-    .roster-row {
-      padding: 8px 11px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-bottom: 1px solid var(--slate-100);
-      font-size: 0.84rem;
-    }
-
-    .roster-row:last-child {
-      border-bottom: none;
-    }
-
-    .roster-info {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .roster-name {
-      font-weight: 800;
-      color: var(--ultra-navy);
-    }
-
-    .roster-phone {
-      font-size: 0.74rem;
-      color: var(--slate-500);
-      font-weight: 600;
-    }
-
-    .add-btns {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .btn-add-mini {
-      padding: 4px 8px;
-      border-radius: 5px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      border: 1px solid var(--ultra-blue);
-      background: #EFF6FF;
-      color: var(--ultra-blue-dark);
-    }
-
-    .btn-add-mini:hover:not(:disabled) {
-      background: var(--ultra-blue);
-      color: #FFFFFF;
-    }
-
-    .btn-add-mini.teal {
-      border-color: var(--ultra-teal-dark);
-      background: var(--teal-tint);
-      color: var(--ultra-teal-dark);
-    }
-
-    .btn-add-mini.teal:hover:not(:disabled) {
-      background: var(--ultra-teal);
-      color: #FFFFFF;
-    }
-
-    .btn-del-player {
-      padding: 4px 7px;
-      border-radius: 5px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      border: 1px solid var(--rose-border);
-      background: var(--rose-bg);
-      color: var(--rose-text);
-    }
-
-    .btn-del-player:hover {
-      background: #FFE4E6;
-    }
-
-    .status-chip {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .st-430 { background: #DBEAFE; color: #1E40AF; }
-    .st-600 { background: #CCFBF1; color: #115E59; }
-    .st-sub { background: #FEF3C7; color: #92400E; }
-
-    /* Messaging Panel */
-    .platform-toggle {
-      display: inline-flex;
-      background: var(--slate-100);
-      padding: 3px;
-      border-radius: 7px;
-      border: 1px solid var(--slate-300);
-    }
-
-    .plat-btn {
-      border: none;
-      background: transparent;
-      padding: 4px 10px;
-      border-radius: 5px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--slate-700);
-    }
-
-    .plat-btn.active {
-      background: var(--ultra-navy);
-      color: #FFFFFF;
-    }
-
-    .msg-modes {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .mode-btn {
-      padding: 8px 9px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--slate-200);
-      background: var(--slate-50);
-      color: var(--slate-700);
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-align: left;
-    }
-
-    .mode-btn.full-span {
-      grid-column: span 2;
-    }
-
-    .mode-btn.active {
-      border-color: var(--ultra-blue);
-      background: #EFF6FF;
-      color: var(--ultra-blue-dark);
-    }
-
-    .app-url-box {
-      margin-bottom: 8px;
-      display: none;
-    }
-
-    .app-url-box.visible {
-      display: block;
-    }
-
-    .app-url-box label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--ultra-navy);
-      margin-bottom: 3px;
-    }
-
-    .app-url-box input {
-      width: 100%;
-      padding: 7px 9px;
-      border-radius: 6px;
-      border: 1px solid var(--slate-300);
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .msg-recipient-info {
-      font-size: 0.76rem;
       font-weight: 700;
-      color: var(--ultra-teal-dark);
-      background: var(--teal-tint);
-      padding: 6px 10px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-      border: 1px solid var(--teal-border);
+      padding: 8px 14px;
+      border-bottom: 1px solid #fde68a;
     }
 
-    .msg-preview {
-      width: 100%;
-      min-height: 165px;
-      padding: 10px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--slate-300);
-      font-size: 0.82rem;
-      line-height: 1.45;
-      color: var(--slate-900);
-      background: #FAFCFF;
-      resize: vertical;
-      margin-bottom: 10px;
+    /* Roster */
+    .roster-list {
+      max-height: 520px;
+      overflow-y: auto;
+      margin-top: 10px;
     }
+    .roster-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 4px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .roster-row:last-child { border-bottom: none; }
+    .roster-phone { font-size: 0.78rem; color: var(--muted); }
+
+    /* Group Push */
+    .push-presets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+    @media (max-width: 560px) {
+      .push-presets { grid-template-columns: 1fr; }
+    }
+    .preset-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .preset-btn.active {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: var(--navy);
+    }
+    .preset-btn strong { display: block; font-size: 0.85rem; }
+    .preset-btn span { font-size: 0.75rem; color: var(--muted); }
+    .preset-full { grid-column: 1 / -1; }
 
     .push-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn-push {
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.82rem;
-      font-weight: 800;
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-sms {
-      background: var(--ultra-blue);
-      color: #FFFFFF;
-    }
-
-    .btn-sms:hover:not(:disabled) {
-      background: var(--ultra-blue-dark);
-    }
-
-    .btn-wa {
-      background: #16A34A;
-      color: #FFFFFF;
-    }
-
-    .btn-wa:hover:not(:disabled) {
-      background: #15803D;
-    }
-
-    .btn-copy {
-      grid-column: span 2;
-      background: var(--slate-100);
-      color: var(--ultra-navy);
-      border: 1px solid var(--slate-300);
-    }
-
-    .btn-copy:hover:not(:disabled) {
-      background: #E2E8F0;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 25, 44, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: #FFFFFF;
-      border-radius: var(--radius-lg);
-      max-width: 380px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-      border-top: 4px solid var(--ultra-blue);
-    }
-
-    .modal-box h3 {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--ultra-navy);
-      margin-bottom: 6px;
-    }
-
-    .modal-box p {
-      font-size: 0.84rem;
-      color: var(--slate-500);
-      margin-bottom: 14px;
-    }
-
-    .pin-input {
-      width: 100%;
-      padding: 11px;
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 0.25em;
-      text-align: center;
-      border: 2px solid var(--slate-300);
-      border-radius: var(--radius-sm);
-      margin-bottom: 12px;
-    }
-
-    .pin-input:focus {
-      outline: none;
-      border-color: var(--ultra-blue);
-    }
-
-    .modal-btns {
       display: flex;
       gap: 8px;
-      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 10px;
     }
+    .push-actions .btn { flex: 1; min-width: 150px; padding: 10px; }
 
-    /* Toast */
+    .admin-only { display: none !important; }
+    body.is-admin .admin-only { display: inline-flex !important; }
+    body.is-admin .admin-block { display: block !important; }
+    .admin-block { display: none !important; }
+
     .toast {
       position: fixed;
       bottom: 20px;
       left: 50%;
-      transform: translateX(-50%) translateY(90px);
-      background: var(--ultra-navy);
-      color: #FFFFFF;
-      padding: 11px 18px;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      border: 1px solid var(--ultra-cyan);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
       opacity: 0;
-      transition: all 0.25s ease;
-      z-index: 1200;
-      max-width: 92vw;
-      text-align: center;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 999;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
 
-  <!-- Top Header (No Personal Name, Secret Unlock Trigger) -->
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand-block" id="secret-banner-trigger" title="Old Mans Doubles Young Bucks Allowed">
-        <h1>
-          <span class="brand-badge" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M6.5 4.5c3.5 3.5 3.5 11.5 0 15"></path>
-              <path d="M17.5 4.5c-3.5 3.5-3.5 11.5 0 15"></path>
-            </svg>
-          </span>
-          Old Mans Doubles Young Bucks Allowed
-        </h1>
-        <div class="brand-subtitle">Thursday Night Doubles &bull; 4:30 PM &amp; 6:00 PM</div>
-      </div>
-
-      <!-- Hidden completely on standard URL unless ?admin=1 or 5-tap gesture is triggered -->
-      <div class="security-bar" id="security-bar" style="display:none;">
-        <span id="mode-pill" class="mode-pill admin-ready">🔒 Admin Ready</span>
-        <button type="button" id="btn-unlock-open" class="btn-header btn-unlock">Unlock Organizer</button>
-        <button type="button" id="btn-change-pin" class="btn-header btn-lock-now" style="display:none;">Change PIN</button>
-        <button type="button" id="btn-lock-now" class="btn-header btn-lock-now" style="display:none;">Lock View</button>
+<header>
+  <div class="header-inner">
+    <div class="brand" id="brandTap" title="Old Mans Doubles Young Bucks Allowed">
+      <div class="brand-icon">🎾</div>
+      <div>
+        <h1>Old Mans Doubles Young Bucks Allowed</h1>
+        <p>Thursday Night Doubles • 4:30 PM &amp; 6:00 PM</p>
       </div>
     </div>
-  </header>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="sync-badge"><span class="sync-dot" id="syncDot"></span><span id="syncLabel">Connecting…</span></span>
+      <button class="admin-btn" id="unlockBtn" style="display:none;" onclick="toggleAdminLock()">Unlock Organizer</button>
+    </div>
+  </div>
+</header>
 
-  <main class="container">
-    <!-- Week Navigation & Organizer Controls -->
-    <section class="top-strip">
+<div class="container">
+
+  <!-- Week Selector & Calendar Reminders -->
+  <div class="card">
+    <div class="week-bar">
       <div class="week-nav">
-        <button type="button" id="btn-prev-week" class="btn-nav">&larr; Prev Thu</button>
-        <div id="week-label" class="week-label-box">Thu, Dec 17, 2026</div>
-        <button type="button" id="btn-next-week" class="btn-nav">Next Thu &rarr;</button>
+        <button class="btn" onclick="shiftWeek(-7)">← Prev Thu</button>
+        <span class="date-pill" id="weekLabel">Thu, Dec 24, 2026</span>
+        <button class="btn" onclick="shiftWeek(7)">Next Thu →</button>
       </div>
-
-      <div class="organizer-tools" id="organizer-tools-bar" style="display:none;">
-        <button type="button" id="btn-mix-foursomes" class="btn-tool shuffle">🎲 Mix Foursomes (Keep Time Prefs)</button>
-        <button type="button" id="btn-save-history" class="btn-tool teal">💾 Save Week History</button>
-        <button type="button" id="btn-restore-dec17" class="btn-tool">Load Dec 17 Lineup</button>
-        <button type="button" id="btn-reset-week" class="btn-tool warn">Reset This Week</button>
-      </div>
-    </section>
-
-    <!-- Weekly EST Calendar Reminders -->
-    <section class="reminders-bar">
-      <div class="reminders-title">
-        <span>⏰ Weekly EST Reminders:</span>
-      </div>
-      <div class="cal-links" id="cal-links-container"></div>
-    </section>
-
-    <!-- Main 2-Column Layout -->
-    <div class="main-grid">
-      <!-- Left Column: Courts & Sub Queue -->
-      <div>
-        <!-- 4:30 PM Session -->
-        <section class="session-card">
-          <div class="session-header">
-            <div class="session-title-wrap">
-              <h2>4:30 PM Doubles Session</h2>
-              <div class="session-sub" id="sub-430">1 Court (Winter Default) &bull; 4 / 4 players</div>
-            </div>
-            <div class="court-count-toggle" id="toggle-wrap-430">
-              <button type="button" class="cnt-btn" data-session="430" data-count="0">0 Cts</button>
-              <button type="button" class="cnt-btn active" data-session="430" data-count="1">1 Court</button>
-            </div>
-          </div>
-          <div id="courts-430" class="courts-wrapper"></div>
-        </section>
-
-        <!-- 6:00 PM Session -->
-        <section class="session-card">
-          <div class="session-header teal-accent">
-            <div class="session-title-wrap">
-              <h2>6:00 PM Doubles Session</h2>
-              <div class="session-sub" id="sub-600">1 Court (Winter Default) &bull; 4 / 4 players</div>
-            </div>
-            <div class="court-count-toggle" id="toggle-wrap-600">
-              <button type="button" class="cnt-btn active" data-session="600" data-count="1">1 Court</button>
-              <button type="button" class="cnt-btn" data-session="600" data-count="2">2 Courts (8 Spots)</button>
-            </div>
-          </div>
-          <div id="courts-600" class="courts-wrapper"></div>
-        </section>
-
-        <!-- Sub / Alternates Queue -->
-        <section class="sub-card">
-          <div class="sub-header">
-            <h3>📋 Sub / Alternates Queue</h3>
-            <span id="sub-queue-badge" style="font-size:0.78rem; font-weight:800;">1 Sub Waiting</span>
-          </div>
-          <div id="sub-expansion-note" class="sub-note-banner"></div>
-          <div id="sub-queue-list"></div>
-        </section>
-      </div>
-
-      <!-- Right Column: Group Messaging & Roster Directory -->
-      <div>
-        <!-- Group Messaging & Push (Only active when unlocked) -->
-        <section class="panel-card" id="push-panel" style="display:none;">
-          <div class="panel-title">
-            <span>📲 Group Push (SMS / WhatsApp)</span>
-            <div class="platform-toggle">
-              <button type="button" id="plat-ios" class="plat-btn">iPhone</button>
-              <button type="button" id="plat-android" class="plat-btn">Android</button>
-            </div>
-          </div>
-
-          <div class="msg-modes">
-            <button type="button" class="mode-btn full-span active" data-mode="TONIGHT_PUSH">⚡ Tonight: Roll Call &amp; App Link<br/><span style="font-weight:600; font-size:0.7rem;">Share current lineup, sub status &amp; live link</span></button>
-            <button type="button" class="mode-btn" data-mode="SUN_CALLOUT">1. Sun 6 PM: Callout<br/><span style="font-weight:600; font-size:0.7rem;">All Teammates</span></button>
-            <button type="button" class="mode-btn" data-mode="WED_830">2. Wed 8:30 AM: Booking<br/><span style="font-weight:600; font-size:0.7rem;">"IN" Players Only</span></button>
-            <button type="button" class="mode-btn" data-mode="WED_1000">3. Wed 10 AM: Final<br/><span style="font-weight:600; font-size:0.7rem;">Courts &amp; Lineup</span></button>
-            <button type="button" class="mode-btn" data-mode="SUB_UPDATE">4. Sub / Open Spot<br/><span style="font-weight:600; font-size:0.7rem;">Swap or Sub Alert</span></button>
-          </div>
-
-          <div id="app-url-box" class="app-url-box visible">
-            <label for="app-url-input">Live Group App Link (included in Tonight's push):</label>
-            <input type="url" id="app-url-input" placeholder="https://your-username.github.io/old-mans-doubles/" />
-          </div>
-
-          <div id="recipient-summary" class="msg-recipient-info">Recipients: All Teammates</div>
-          <textarea id="msg-preview" class="msg-preview" readonly></textarea>
-
-          <div class="push-actions">
-            <button type="button" id="btn-send-sms" class="btn-push btn-sms">💬 Send Group Text</button>
-            <button type="button" id="btn-send-wa" class="btn-push btn-wa">🟢 Push via WhatsApp</button>
-            <button type="button" id="btn-copy-msg" class="btn-push btn-copy">📋 Copy Message Text</button>
-          </div>
-        </section>
-
-        <!-- Searchable Candidate Roster & Add/Delete Manager -->
-        <section class="panel-card">
-          <div class="panel-title">
-            <span id="roster-count-title">🎾 Team Roster (19 Players)</span>
-            <button type="button" id="btn-toggle-manage" class="btn-tool teal" style="display:none; padding:5px 9px; font-size:0.74rem;">+ Add / Delete Players</button>
-          </div>
-
-          <!-- Collapsible Add / Delete Player Drawer (Visible when unlocked & toggled) -->
-          <div id="manage-roster-drawer" class="manage-drawer">
-            <div class="manage-drawer-title">
-              <span>Add New Teammate to Roster</span>
-              <button type="button" id="btn-restore-default-roster" class="btn-tool" style="padding:3px 7px; font-size:0.7rem;">Restore Default 19</button>
-            </div>
-            <div class="add-player-form">
-              <input type="text" id="new-player-name" placeholder="Full Name (e.g. John Doe)" />
-              <input type="tel" id="new-player-phone" placeholder="Phone (e.g. 9195551234)" />
-              <button type="button" id="btn-add-new-player" class="btn-save-player">+ Save</button>
-            </div>
-            <div style="font-size:0.72rem; color:var(--slate-500); font-weight:600;">
-              Tip: Use the red <strong>✕</strong> button next to any teammate below to permanently remove them from the roster.
-            </div>
-          </div>
-
-          <input type="text" id="roster-search" class="search-input" placeholder="Search player by name..." />
-          <div id="roster-list" class="roster-list"></div>
-        </section>
+      <div class="week-nav">
+        <button class="btn btn-teal admin-only" onclick="mixFoursomes()">🎲 Mix Foursomes (Keep Time Prefs)</button>
       </div>
     </div>
-  </main>
-
-  <!-- PIN Unlock / Change Modal -->
-  <div id="pin-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <h3 id="modal-title">Unlock Organizer Controls</h3>
-      <p id="modal-desc">Enter your 4-digit Organizer PIN to manage sign-ups, mix foursomes, book courts, or send group texts.</p>
-      <input type="password" id="pin-field" class="pin-input" inputmode="numeric" maxlength="8" placeholder="••••" />
-      <div class="modal-btns">
-        <button type="button" id="btn-modal-cancel" class="btn-tool">Cancel</button>
-        <button type="button" id="btn-modal-submit" class="btn-header btn-unlock">Confirm</button>
-      </div>
+    <div class="reminders-bar">
+      <strong>⏰ Weekly EST Reminders:</strong>
+      <a class="rem-chip" target="_blank" rel="noopener" id="calSun">+ Sun 6:00 PM Callout</a>
+      <a class="rem-chip" target="_blank" rel="noopener" id="calWed830">+ Wed 8:30 AM Booking Alert</a>
+      <a class="rem-chip" target="_blank" rel="noopener" id="calWed900">+ Wed 9:00 AM Reserve Courts</a>
+      <a class="rem-chip" target="_blank" rel="noopener" id="calWed1000">+ Wed 10:00 AM Final Lineup</a>
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <!-- Player Self-Service Sign-Up Bar -->
+  <div class="card self-service">
+    <div class="card-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <strong style="font-size:0.96rem;color:var(--navy);">✋ Player Self Sign-Up (Live for Everyone)</strong>
+        <span style="font-size:0.78rem;color:var(--muted);">Rule: Sub required in queue to drop out once on a court.</span>
+      </div>
+      <div class="self-row">
+        <select id="selfPlayerSelect" onchange="saveSelectedPlayer()"></select>
+        <button class="btn btn-primary" onclick="selfSignUp('430')">+ I'm In (4:30)</button>
+        <button class="btn btn-teal" onclick="selfSignUp('600')">+ I'm In (6:00)</button>
+        <button class="btn" onclick="selfSignUp('EITHER')">+ Either Time</button>
+        <button class="btn btn-danger" id="selfDropBtn" style="display:none;" onclick="selfDropOrSubOut()">Sub Out / Drop</button>
+      </div>
+      <div id="selfStatusLine" style="margin-top:8px;font-size:0.82rem;color:var(--navy);font-weight:600;"></div>
+    </div>
+  </div>
 
-  <script>
-    (function () {
-      'use strict';
+  <!-- Main Columns -->
+  <div class="main-grid">
 
-      var STORAGE_NS = 'omd_yba_final_v1';
-      var KEY_PIN = STORAGE_NS + '_pin';
-      var KEY_PLATFORM = STORAGE_NS + '_platform';
-      var KEY_APP_URL = STORAGE_NS + '_app_url';
-      var KEY_HISTORY = STORAGE_NS + '_foursome_history';
-      var KEY_ROSTER = STORAGE_NS + '_roster_list';
-      var KEY_WEEK_PREFIX = STORAGE_NS + '_week_';
-      var DEFAULT_PIN = '3055';
-      var DEC17_ISO = '2026-12-17';
+    <!-- Left: Courts & Sub Queue -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
 
-      var DEFAULT_ROSTER = [
-        { id: 'p_wayne', name: 'Wayne Thompson', phone: '9198893055', isOrganizer: true },
-        { id: 'p_benny', name: 'Benny Moore', phone: '9196757780' },
-        { id: 'p_bruce', name: 'Bruce Moore', phone: '9195184844' },
-        { id: 'p_cecil', name: 'Cecil Martin', phone: '9192803642' },
-        { id: 'p_claude', name: 'Claude Ruffieux', phone: '9192447875' },
-        { id: 'p_craig', name: 'Craig Cardella', phone: '9842342554' },
-        { id: 'p_dat', name: 'Dat Pham', phone: '5127841401' },
-        { id: 'p_daveb', name: 'Dave Brunner', phone: '9193493725' },
-        { id: 'p_davids', name: 'David Stanton', phone: '8322780554' },
-        { id: 'p_dennis', name: 'Dennis Coon', phone: '9192809035' },
-        { id: 'p_dirk', name: 'Dirk German', phone: '9194109380' },
-        { id: 'p_eric', name: 'Eric Harbour', phone: '9196163766' },
-        { id: 'p_krasimir', name: 'Krasimir Kutlev', phone: '9196495085' },
-        { id: 'p_mark', name: 'Mark Townley', phone: '9192726679' },
-        { id: 'p_phil', name: 'Phil Medlin', phone: '9194266429' },
-        { id: 'p_ralph', name: 'Ralph Hollingshead', phone: '9197589051' },
-        { id: 'p_steve', name: 'Steve Duvall', phone: '9199063332' },
-        { id: 'p_tomtuning', name: 'Tom Tuning', phone: '9194435090' },
-        { id: 'p_tomturner', name: 'Tom Turner', phone: '9196164521' }
-      ];
+      <!-- 4:30 PM -->
+      <div class="card">
+        <div class="session-header">
+          <div>
+            <h2>4:30 PM Doubles Session</h2>
+            <small id="sub430Text">1 Court • 0 / 4 players</small>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="admin-btn admin-only" onclick="adjustCourts('430', 1)">+ Court</button>
+            <button class="admin-btn admin-only" onclick="adjustCourts('430', -1)">− Court</button>
+          </div>
+        </div>
+        <div class="card-body" id="courts430Container"></div>
+      </div>
 
-      function loadRoster() {
-        try {
-          var raw = localStorage.getItem(KEY_ROSTER);
-          if (raw) {
-            var parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-          }
-        } catch (e) {}
-        var copy = JSON.parse(JSON.stringify(DEFAULT_ROSTER));
-        localStorage.setItem(KEY_ROSTER, JSON.stringify(copy));
-        return copy;
-      }
+      <!-- 6:00 PM -->
+      <div class="card">
+        <div class="session-header">
+          <div>
+            <h2>6:00 PM Doubles Session</h2>
+            <small id="sub600Text">1 Court • 0 / 4 players</small>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="admin-btn admin-only" onclick="adjustCourts('600', 1)">+ Court</button>
+            <button class="admin-btn admin-only" onclick="adjustCourts('600', -1)">− Court</button>
+          </div>
+        </div>
+        <div class="card-body" id="courts600Container"></div>
+      </div>
 
-      function saveRoster(list) {
-        localStorage.setItem(KEY_ROSTER, JSON.stringify(list));
-      }
+      <!-- Sub Queue -->
+      <div class="card">
+        <div class="sub-header">
+          <strong>📋 Sub / Alternates Queue</strong>
+          <span class="badge badge-amber" id="subCountBadge">0 Subs Waiting</span>
+        </div>
+        <div class="expand-note" id="expandNote">4 more players are needed to open a 2nd 6:00 PM court.</div>
+        <div class="card-body" id="subQueueContainer"></div>
+      </div>
 
-      var rosterList = loadRoster();
+      <!-- Admin-Only Group Push -->
+      <div class="card admin-block">
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:1rem;">📲 Group Push (SMS / WhatsApp)</strong>
+            <label style="font-size:0.8rem;font-weight:600;color:var(--muted);">
+              <input type="checkbox" id="overrideToggle" onchange="renderAll()" /> Emergency Drop Override
+            </label>
+          </div>
 
-      function checkAdminParam() {
-        try {
-          var params = new URLSearchParams(window.location.search || '');
-          return params.get('admin') === '1';
-        } catch (e) {
-          return false;
-        }
-      }
+          <div class="push-presets">
+            <button class="preset-btn preset-full active" data-preset="ROLLCALL" onclick="selectPreset('ROLLCALL')">
+              <strong>⚡ Roll Call &amp; Live App Link</strong>
+              <span>All Teammates • Current lineup, subs &amp; self-signup link</span>
+            </button>
+            <button class="preset-btn" data-preset="SUN" onclick="selectPreset('SUN')">
+              <strong>1. Sun 6 PM: Callout</strong>
+              <span>All Teammates</span>
+            </button>
+            <button class="preset-btn" data-preset="WED830" onclick="selectPreset('WED830')">
+              <strong>2. Wed 8:30 AM: Booking</strong>
+              <span>"IN" Players Only</span>
+            </button>
+            <button class="preset-btn" data-preset="WED1000" onclick="selectPreset('WED1000')">
+              <strong>3. Wed 10 AM: Final</strong>
+              <span>Courts &amp; Lineup</span>
+            </button>
+            <button class="preset-btn" data-preset="GENERAL" onclick="selectPreset('GENERAL')">
+              <strong>📣 General Text (All Players)</strong>
+              <span>Custom message to everyone</span>
+            </button>
+          </div>
 
-      var adminRevealed = checkAdminParam();
-      var isUnlocked = false;
-      var manageDrawerOpen = false;
-      var pinModalMode = 'UNLOCK';
-      var currentWeekIso = DEC17_ISO;
-      var currentMsgMode = 'TONIGHT_PUSH';
-      var platform = detectPlatform();
-      var searchQuery = '';
-      var emergencyOverride = false;
-      var lastSubSwapEvent = null;
-      var bannerTapCount = 0;
-      var bannerTapTimer = null;
+          <div id="customLinkWrap" style="margin-bottom:8px;">
+            <label style="font-size:0.78rem;font-weight:700;color:var(--muted);">Live Group App Link:</label>
+            <input type="text" id="liveAppUrl" style="width:100%;margin-top:3px;" value="https://waynetboom.github.io/old-mans-doubles/" oninput="updatePushPreview()" />
+          </div>
 
-      function detectPlatform() {
-        var saved = localStorage.getItem(KEY_PLATFORM);
-        if (saved === 'ios' || saved === 'android') return saved;
-        var ua = navigator.userAgent || '';
-        return /iPad|iPhone|iPod/.test(ua) ? 'ios' : 'android';
-      }
+          <div id="recipSummary" style="background:var(--teal-light);color:var(--teal);padding:7px 10px;border-radius:8px;font-size:0.8rem;font-weight:700;margin-bottom:8px;"></div>
 
-      function getSavedPin() {
-        return localStorage.getItem(KEY_PIN) || DEFAULT_PIN;
-      }
+          <textarea id="pushBody" rows="6" style="width:100%;resize:vertical;"></textarea>
 
-      function getDefaultAppUrl() {
-        var saved = localStorage.getItem(KEY_APP_URL);
-        if (saved) return saved;
-        try {
-          var loc = window.location;
-          if (loc && loc.protocol && loc.protocol.indexOf('http') === 0) {
-            return loc.origin + loc.pathname;
-          }
-        } catch (e) {}
-        return '';
-      }
+          <div class="push-actions">
+            <button class="btn btn-primary" onclick="sendSms()">💬 Send Group Text</button>
+            <button class="btn btn-green" onclick="sendWhatsApp()">🟢 Push via WhatsApp</button>
+            <button class="btn" onclick="copyPushText()">📋 Copy Message Text</button>
+          </div>
+        </div>
+      </div>
 
-      function maskPhone(digits) {
-        var clean = String(digits || '').replace(/\D/g, '');
-        if (clean.length >= 3) {
-          return '(' + clean.slice(0, 3) + ') •••-••••';
-        }
-        return '(•••) •••-••••';
-      }
+    </div>
 
-      function buildDec17Seed() {
-        return {
-          courts430Count: 1,
-          courts600Count: 1,
-          courts430Meta: [
-            { booked: false, courtNum: '', bookedBy: 'Wayne' }
-          ],
-          courts600Meta: [
-            { booked: false, courtNum: '', bookedBy: '' },
-            { booked: false, courtNum: '', bookedBy: '' }
-          ],
-          entries: [
-            { id: 'e1', playerId: 'p_wayne', pref: '430', slot: '430', order: 1 },
-            { id: 'e2', playerId: 'p_dat', pref: '430', slot: '430', order: 2 },
-            { id: 'e3', playerId: 'p_tomtuning', pref: '430', slot: '430', order: 3 },
-            { id: 'e4', playerId: 'p_daveb', pref: '430', slot: '430', order: 4 },
-            { id: 'e5', playerId: 'p_krasimir', pref: '600', slot: '600', order: 5 },
-            { id: 'e6', playerId: 'p_craig', pref: 'EITHER', slot: '600', order: 6 },
-            { id: 'e7', playerId: 'p_davids', pref: 'EITHER', slot: '600', order: 7 },
-            { id: 'e8', playerId: 'p_steve', pref: 'EITHER', slot: '600', order: 8 },
-            { id: 'e9', playerId: 'p_mark', pref: 'EITHER', slot: null, order: 9 }
-          ]
-        };
-      }
+    <!-- Right: Team Roster -->
+    <div class="card">
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <strong id="rosterTitle">🎾 Team Roster (19 Players)</strong>
+          <button class="btn btn-sm admin-only" onclick="promptAddPlayer()">+ Add Player</button>
+        </div>
+        <input type="text" id="rosterSearch" placeholder="Search player by name…" style="width:100%;" oninput="renderRoster()" />
+        <div class="roster-list" id="rosterList"></div>
+      </div>
+    </div>
 
-      function buildEmptyWeek() {
-        return {
-          courts430Count: 1,
-          courts600Count: 1,
-          courts430Meta: [
-            { booked: false, courtNum: '', bookedBy: 'Wayne' }
-          ],
-          courts600Meta: [
-            { booked: false, courtNum: '', bookedBy: '' },
-            { booked: false, courtNum: '', bookedBy: '' }
-          ],
-          entries: []
-        };
-      }
+  </div>
+</div>
 
-      function loadWeek(iso) {
-        var raw = localStorage.getItem(KEY_WEEK_PREFIX + iso);
-        if (raw) {
-          try {
-            return JSON.parse(raw);
-          } catch (e) {}
-        }
-        var initial = (iso === DEC17_ISO) ? buildDec17Seed() : buildEmptyWeek();
-        saveWeek(iso, initial);
-        return initial;
-      }
+<div class="toast" id="toast"></div>
 
-      function saveWeek(iso, data) {
-        localStorage.setItem(KEY_WEEK_PREFIX + iso, JSON.stringify(data));
-      }
+<script>
+  const DB_URL = 'https://old-mans-doubles-default-rtdb.firebaseio.com';
+  const ADMIN_PIN = '3055';
+  const APP_URL = 'https://waynetboom.github.io/old-mans-doubles/';
 
-      var weekState = loadWeek(currentWeekIso);
+  const DEFAULT_ROSTER = [
+    { id: 'p_wayne', name: 'Wayne Thompson', phone: '9198893055', isOrganizer: true },
+    { id: 'p_bruce', name: 'Bruce Moore', phone: '9196757780' },
+    { id: 'p_cecil', name: 'Cecil Martin', phone: '9192197074' },
+    { id: 'p_claude', name: 'Claude Ruffieux', phone: '9196063421' },
+    { id: 'p_craig', name: 'Craig Cardella', phone: '9842342670' },
+    { id: 'p_dat', name: 'Dat Pham', phone: '5126539246' },
+    { id: 'p_daveb', name: 'Dave Brunner', phone: '9192801941' },
+    { id: 'p_davids', name: 'David Stanton', phone: '9193493681' },
+    { id: 'p_glenn', name: 'Glenn', phone: '9194131993' },
+    { id: 'p_joe', name: 'Joe', phone: '9193452580' },
+    { id: 'p_ken', name: 'Ken', phone: '9198014678' },
+    { id: 'p_krasimir', name: 'Krasimir Kutlev', phone: '9195224813' },
+    { id: 'p_mark', name: 'Mark Townley', phone: '9196023308' },
+    { id: 'p_mike', name: 'Mike', phone: '9192440587' },
+    { id: 'p_pat', name: 'Pat', phone: '9194127670' },
+    { id: 'p_paul', name: 'Paul', phone: '9193687718' },
+    { id: 'p_steve', name: 'Steve Duvall', phone: '9194180268' },
+    { id: 'p_tom', name: 'Tom Tuning', phone: '9196215578' },
+    { id: 'p_tony', name: 'Tony', phone: '9193490011' }
+  ];
 
-      function getPlayer(playerId) {
-        return rosterList.find(function (p) { return p.id === playerId; })
-          || DEFAULT_ROSTER.find(function (p) { return p.id === playerId; })
-          || { id: playerId, name: 'Removed Player', phone: '' };
-      }
+  let roster = [...DEFAULT_ROSTER];
+  let currentIso = getUpcomingThursdayIso();
+  let weekData = buildEmptyWeek();
+  let history = [];
+  let isAdmin = false;
+  let activePreset = 'ROLLCALL';
+  let eventSource = null;
+  let tapCount = 0, tapTimer = null;
 
-      function formatThursdayDate(iso) {
-        var parts = iso.split('-').map(Number);
-        var d = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
-        return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-      }
+  function getUpcomingThursdayIso() {
+    const d = new Date();
+    const diff = (4 - d.getDay() + 7) % 7;
+    d.setDate(d.getDate() + diff);
+    return toIso(d);
+  }
+  function toIso(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+  function formatThuLabel(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    return dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  }
+  function buildEmptyWeek() {
+    return {
+      courts430Count: 1,
+      courts600Count: 1,
+      courts430Meta: [{ booked: false, courtNum: '', bookedBy: 'Wayne' }],
+      courts600Meta: [{ booked: false, courtNum: '', bookedBy: '' }],
+      entries: []
+    };
+  }
+  function normalizeWeek(w) {
+    const out = Object.assign(buildEmptyWeek(), w || {});
+    out.entries = Array.isArray(out.entries) ? out.entries : [];
+    out.courts430Meta = Array.isArray(out.courts430Meta) ? out.courts430Meta : [{ booked: false, courtNum: '', bookedBy: 'Wayne' }];
+    out.courts600Meta = Array.isArray(out.courts600Meta) ? out.courts600Meta : [{ booked: false, courtNum: '', bookedBy: '' }];
+    while (out.courts430Meta.length < out.courts430Count) out.courts430Meta.push({ booked: false, courtNum: '', bookedBy: '' });
+    while (out.courts600Meta.length < out.courts600Count) out.courts600Meta.push({ booked: false, courtNum: '', bookedBy: '' });
+    return out;
+  }
 
-      function formatShortDate(iso) {
-        var parts = iso.split('-').map(Number);
-        var d = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
-        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._tm);
+    t._tm = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+  function setSyncState(ok, label) {
+    document.getElementById('syncDot').className = ok ? 'sync-dot' : 'sync-dot offline';
+    document.getElementById('syncLabel').textContent = label;
+  }
+  function maskPhone(phone) {
+    const digits = (phone || '').replace(/\D/g, '');
+    if (digits.length < 3) return '•••-••••';
+    return `(${digits.slice(0, 3)}) •••-••••`;
+  }
+  function getPlayer(id) {
+    return roster.find(p => p.id === id) || { id, name: 'Unknown', phone: '' };
+  }
 
-      function shiftWeek(iso, deltaDays) {
-        var parts = iso.split('-').map(Number);
-        var d = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
-        d.setDate(d.getDate() + deltaDays);
-        var y = d.getFullYear();
-        var m = String(d.getMonth() + 1).padStart(2, '0');
-        var day = String(d.getDate()).padStart(2, '0');
-        return y + '-' + m + '-' + day;
-      }
-
-      function showToast(msg) {
-        var el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(function () {
-          el.classList.remove('show');
-        }, 3400);
-      }
-
-      function getPartitionedEntries() {
-        var sorted = weekState.entries.slice().sort(function (a, b) { return a.order - b.order; });
-        var cap430 = weekState.courts430Count * 4;
-        var cap600 = weekState.courts600Count * 4;
-
-        var list430 = sorted.filter(function (e) { return e.slot === '430'; }).slice(0, cap430);
-        var list600 = sorted.filter(function (e) { return e.slot === '600'; }).slice(0, cap600);
-        var assignedIds = {};
-        list430.forEach(function (e) { assignedIds[e.id] = true; });
-        list600.forEach(function (e) { assignedIds[e.id] = true; });
-
-        var subs = sorted.filter(function (e) { return !assignedIds[e.id]; });
-        return {
-          list430: list430,
-          list600: list600,
-          subs: subs,
-          cap430: cap430,
-          cap600: cap600
-        };
-      }
-
-      function getEligibleSub(sessionKey, part) {
-        if (!part) part = getPartitionedEntries();
-        return part.subs.find(function (s) {
-          return s.pref === 'EITHER' || s.pref === sessionKey;
-        }) || null;
-      }
-
-      function getCourtHeaderLabel(sessionKey, courtIdx, totalCourts, meta) {
-        var timeStr = sessionKey === '430' ? '4:30 PM' : '6:00 PM';
-        var num = (meta && meta.courtNum) ? meta.courtNum.trim() : '';
-        if (num) {
-          var formattedNum = /^court/i.test(num) ? num : ('Court ' + num);
-          return timeStr + ' — ' + formattedNum;
-        }
-        if (totalCourts > 1) {
-          var suffix = courtIdx === 0 ? 'Court A' : 'Court B';
-          return timeStr + ' ' + suffix;
-        }
-        return timeStr + ' Court';
-      }
-
-      function requireUnlock() {
-        if (isUnlocked) return true;
-        adminRevealed = true;
-        renderHeaderSecurity();
-        openPinModal('UNLOCK');
-        showToast('Locked: Enter Organizer PIN to make edits.');
-        return false;
-      }
-
-      /* Add & Delete Roster Players */
-      function addNewRosterPlayer() {
-        if (!requireUnlock()) return;
-        var nameInput = document.getElementById('new-player-name');
-        var phoneInput = document.getElementById('new-player-phone');
-        var rawName = nameInput.value.trim();
-        var cleanDigits = phoneInput.value.replace(/\D/g, '');
-
-        if (!rawName) {
-          showToast('Please enter the new player\'s full name.');
-          nameInput.focus();
-          return;
-        }
-        if (cleanDigits.length < 10) {
-          showToast('Please enter a valid 10-digit phone number.');
-          phoneInput.focus();
-          return;
-        }
-        if (cleanDigits.length === 11 && cleanDigits.charAt(0) === '1') {
-          cleanDigits = cleanDigits.slice(1);
-        }
-
-        var duplicate = rosterList.some(function (p) {
-          return p.name.toLowerCase() === rawName.toLowerCase() || p.phone === cleanDigits;
+  // Firebase REST + Live Stream
+  async function loadRosterFromFirebase() {
+    try {
+      const res = await fetch(`${DB_URL}/roster.json`);
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        roster = data;
+      } else {
+        await fetch(`${DB_URL}/roster.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(DEFAULT_ROSTER)
         });
-        if (duplicate) {
-          showToast('A player with that name or phone number already exists.');
-          return;
-        }
-
-        var newPlayer = {
-          id: 'p_custom_' + Date.now(),
-          name: rawName,
-          phone: cleanDigits
-        };
-        rosterList.push(newPlayer);
-        saveRoster(rosterList);
-        nameInput.value = '';
-        phoneInput.value = '';
-        renderAll();
-        showToast('Added ' + rawName + ' to the permanent roster!');
+        roster = [...DEFAULT_ROSTER];
       }
-
-      function deleteRosterPlayer(playerId) {
-        if (!requireUnlock()) return;
-        var target = rosterList.find(function (p) { return p.id === playerId; });
-        if (!target) return;
-        if (target.isOrganizer) {
-          showToast('Cannot delete the Organizer from the roster.');
-          return;
-        }
-        rosterList = rosterList.filter(function (p) { return p.id !== playerId; });
-        saveRoster(rosterList);
-        renderAll();
-        showToast('Deleted ' + target.name + ' from the roster.');
-      }
-
-      function restoreDefaultRoster() {
-        if (!requireUnlock()) return;
-        rosterList = JSON.parse(JSON.stringify(DEFAULT_ROSTER));
-        saveRoster(rosterList);
-        renderAll();
-        showToast('Restored all 19 default teammates.');
-      }
-
-      /* Fisher-Yates Shuffle */
-      function shuffleArray(arr) {
-        var copy = arr.slice();
-        for (var i = copy.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var tmp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = tmp;
-        }
-        return copy;
-      }
-
-      function getFoursomeSignatures(list430, list600) {
-        var sigs = [];
-        for (var i = 0; i < list430.length; i += 4) {
-          var chunk430 = list430.slice(i, i + 4);
-          if (chunk430.length === 4) {
-            sigs.push(chunk430.map(function (e) { return e.playerId; }).sort().join('|'));
-          }
-        }
-        for (var j = 0; j < list600.length; j += 4) {
-          var chunk600 = list600.slice(j, j + 4);
-          if (chunk600.length === 4) {
-            sigs.push(chunk600.map(function (e) { return e.playerId; }).sort().join('|'));
-          }
-        }
-        return sigs;
-      }
-
-      function getSavedHistory() {
-        try {
-          var raw = localStorage.getItem(KEY_HISTORY);
-          return raw ? JSON.parse(raw) : [];
-        } catch (e) {
-          return [];
-        }
-      }
-
-      function saveCurrentWeekToHistory() {
-        if (!requireUnlock()) return;
-        var part = getPartitionedEntries();
-        var sigs = getFoursomeSignatures(part.list430, part.list600);
-        if (sigs.length === 0) {
-          showToast('Need at least one full 4-player court to save history.');
-          return;
-        }
-        var hist = getSavedHistory().filter(function (h) { return h.week !== currentWeekIso; });
-        hist.push({ week: currentWeekIso, foursomes: sigs });
-        if (hist.length > 8) hist = hist.slice(hist.length - 8);
-        localStorage.setItem(KEY_HISTORY, JSON.stringify(hist));
-        showToast('Saved foursome history (' + sigs.length + ' court' + (sigs.length > 1 ? 's' : '') + ') for anti-repeat mixing.');
-      }
-
-      function mixFoursomesControlled() {
-        if (!requireUnlock()) return;
-        var part = getPartitionedEntries();
-        var confirmed = part.list430.concat(part.list600);
-        if (confirmed.length < 2) {
-          showToast('Add players to courts before mixing foursomes.');
-          return;
-        }
-
-        var locked430 = confirmed.filter(function (e) { return e.pref === '430'; });
-        var locked600 = confirmed.filter(function (e) { return e.pref === '600'; });
-        var eitherConfirmed = confirmed.filter(function (e) { return e.pref === 'EITHER'; });
-
-        var need430 = Math.max(0, part.list430.length - locked430.length);
-        var need600 = Math.max(0, part.list600.length - locked600.length);
-
-        if (eitherConfirmed.length < 2 && part.list600.length <= 4 && part.list430.length <= 4) {
-          showToast('Need at least 2 "Either Time" players (or 2 courts in a slot) to mix.');
-          return;
-        }
-
-        var history = getSavedHistory().filter(function (h) { return h.week !== currentWeekIso; });
-        var recentFoursomes = {};
-        history.forEach(function (h) {
-          (h.foursomes || []).forEach(function (sig) { recentFoursomes[sig] = true; });
-        });
-
-        var currentSigs = getFoursomeSignatures(part.list430, part.list600);
-        var best430 = part.list430.slice();
-        var best600 = part.list600.slice();
-        var foundFresh = false;
-
-        for (var attempt = 0; attempt < 25; attempt++) {
-          var shuffledEither = shuffleArray(eitherConfirmed);
-          var cand430 = shuffleArray(locked430.concat(shuffledEither.slice(0, need430)));
-          var cand600 = shuffleArray(locked600.concat(shuffledEither.slice(need430, need430 + need600)));
-
-          var candSigs = getFoursomeSignatures(cand430, cand600);
-          var repeatsHistory = candSigs.some(function (sig) { return !!recentFoursomes[sig]; });
-          var identicalToCurrent = candSigs.length > 0 && candSigs.every(function (sig) {
-            return currentSigs.indexOf(sig) !== -1;
-          });
-
-          best430 = cand430;
-          best600 = cand600;
-          if (!repeatsHistory && !identicalToCurrent) {
-            foundFresh = true;
-            break;
-          }
-        }
-
-        var orderCounter = 1;
-        best430.forEach(function (e) {
-          e.slot = '430';
-          e.order = orderCounter++;
-        });
-        best600.forEach(function (e) {
-          e.slot = '600';
-          e.order = orderCounter++;
-        });
-        part.subs.forEach(function (s) {
-          s.slot = null;
-          s.order = orderCounter++;
-        });
-
-        saveWeek(currentWeekIso, weekState);
-        renderAll();
-        var note = foundFresh ? ' (fresh foursomes!)' : '';
-        showToast('🎲 Mixed ' + eitherConfirmed.length + ' Either-Time player' + (eitherConfirmed.length === 1 ? '' : 's') + ' while keeping time prefs' + note);
-      }
-
-      /* Standard Court & Sign-Up Mutations */
-      function addPlayerEntry(playerId, pref) {
-        if (!requireUnlock()) return;
-        var existing = weekState.entries.find(function (e) { return e.playerId === playerId; });
-        if (existing) {
-          showToast(getPlayer(playerId).name + ' is already on this week\'s list.');
-          return;
-        }
-
-        var part = getPartitionedEntries();
-        var open430 = part.cap430 - part.list430.length;
-        var open600 = part.cap600 - part.list600.length;
-        var assignedSlot = null;
-
-        if (pref === '430') {
-          if (open430 > 0) assignedSlot = '430';
-        } else if (pref === '600') {
-          if (open600 > 0) assignedSlot = '600';
-        } else {
-          if (open430 > 0) assignedSlot = '430';
-          else if (open600 > 0) assignedSlot = '600';
-        }
-
-        var maxOrder = weekState.entries.reduce(function (m, e) { return Math.max(m, e.order); }, 0);
-        weekState.entries.push({
-          id: 'e_' + Date.now() + '_' + Math.floor(Math.random() * 999),
-          playerId: playerId,
-          pref: pref,
-          slot: assignedSlot,
-          order: maxOrder + 1
-        });
-
-        saveWeek(currentWeekIso, weekState);
-        renderAll();
-        var pName = getPlayer(playerId).name;
-        if (assignedSlot) {
-          showToast('Added ' + pName + ' to ' + (assignedSlot === '430' ? '4:30 PM' : '6:00 PM') + ' Court.');
-        } else {
-          showToast('Added ' + pName + ' to Sub / Alternates Queue.');
-        }
-      }
-
-      function handleDropOrSubOut(entryId, forceDrop) {
-        if (!requireUnlock()) return;
-        var idx = weekState.entries.findIndex(function (e) { return e.id === entryId; });
-        if (idx === -1) return;
-
-        var outgoing = weekState.entries[idx];
-        var outgoingName = getPlayer(outgoing.playerId).name;
-        var vacatedSlot = outgoing.slot;
-
-        if (!vacatedSlot) {
-          weekState.entries.splice(idx, 1);
-          saveWeek(currentWeekIso, weekState);
+      setSyncState(true, 'Live');
+    } catch (e) {
+      setSyncState(false, 'Offline');
+    }
+  }
+  async function saveRosterToFirebase() {
+    try {
+      await fetch(`${DB_URL}/roster.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(roster)
+      });
+      setSyncState(true, 'Live');
+    } catch (e) {
+      setSyncState(false, 'Sync Error');
+    }
+  }
+  async function loadWeekFromFirebase(iso) {
+    try {
+      const res = await fetch(`${DB_URL}/weeks/${iso}.json`);
+      const data = await res.json();
+      weekData = normalizeWeek(data);
+      setSyncState(true, 'Live');
+    } catch (e) {
+      setSyncState(false, 'Offline');
+      weekData = buildEmptyWeek();
+    }
+    renderAll();
+    subscribeToWeek(iso);
+  }
+  async function saveWeekToFirebase() {
+    try {
+      await fetch(`${DB_URL}/weeks/${currentIso}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(weekData)
+      });
+      setSyncState(true, 'Live');
+    } catch (e) {
+      setSyncState(false, 'Sync Error');
+    }
+  }
+  function subscribeToWeek(iso) {
+    if (eventSource) { eventSource.close(); eventSource = null; }
+    try {
+      eventSource = new EventSource(`${DB_URL}/weeks/${iso}.json`);
+      eventSource.addEventListener('put', (e) => {
+        const payload = JSON.parse(e.data);
+        if (payload && payload.path === '/') {
+          weekData = normalizeWeek(payload.data);
           renderAll();
-          showToast('Removed ' + outgoingName + ' from Sub Queue.');
-          return;
         }
+      });
+      eventSource.onopen = () => setSyncState(true, 'Live');
+      eventSource.onerror = () => setSyncState(false, 'Reconnecting…');
+    } catch (err) {}
+  }
 
-        var part = getPartitionedEntries();
-        var subEntry = getEligibleSub(vacatedSlot, part);
-
-        if (!subEntry && !forceDrop) {
-          showToast('Blocked: Sub Required! Player cannot drop until an eligible sub is waiting.');
-          return;
-        }
-
-        if (subEntry) {
-          var subName = getPlayer(subEntry.playerId).name;
-          subEntry.slot = vacatedSlot;
-          subEntry.order = outgoing.order;
-          weekState.entries.splice(idx, 1);
-
-          lastSubSwapEvent = {
-            type: 'SWAP',
-            outName: outgoingName,
-            inName: subName,
-            slot: vacatedSlot
-          };
-          currentMsgMode = 'SUB_UPDATE';
-          saveWeek(currentWeekIso, weekState);
-          renderAll();
-          showToast('Subbed Out ' + outgoingName + ' → ' + subName + ' is IN!');
-        } else {
-          weekState.entries.splice(idx, 1);
-          lastSubSwapEvent = {
-            type: 'FORCE_OPEN',
-            outName: outgoingName,
-            inName: null,
-            slot: vacatedSlot
-          };
-          currentMsgMode = 'SUB_UPDATE';
-          saveWeek(currentWeekIso, weekState);
-          renderAll();
-          showToast('Emergency Override: Removed ' + outgoingName + ' — spot reopened.');
-        }
+  // Admin Access
+  function initAdminVisibility() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('admin') === '1') {
+      document.getElementById('unlockBtn').style.display = 'inline-block';
+    }
+    document.getElementById('brandTap').addEventListener('click', () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => tapCount = 0, 1400);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        document.getElementById('unlockBtn').style.display = 'inline-block';
+        toggleAdminLock();
       }
-
-      function moveEitherPlayer(entryId) {
-        if (!requireUnlock()) return;
-        var entry = weekState.entries.find(function (e) { return e.id === entryId; });
-        if (!entry || entry.pref !== 'EITHER') return;
-        var target = entry.slot === '430' ? '600' : '430';
-        var part = getPartitionedEntries();
-        var targetOpen = target === '430' ? (part.cap430 - part.list430.length) : (part.cap600 - part.list600.length);
-        if (targetOpen <= 0) {
-          showToast('No open spot in ' + (target === '430' ? '4:30 PM' : '6:00 PM') + ' Court.');
-          return;
-        }
-        entry.slot = target;
-        saveWeek(currentWeekIso, weekState);
-        renderAll();
-        showToast('Moved ' + getPlayer(entry.playerId).name + ' to ' + (target === '430' ? '4:30 PM' : '6:00 PM') + '.');
-      }
-
-      function promoteSubManually(entryId, targetSlot) {
-        if (!requireUnlock()) return;
-        var entry = weekState.entries.find(function (e) { return e.id === entryId; });
-        if (!entry) return;
-        var part = getPartitionedEntries();
-        var openCount = targetSlot === '430' ? (part.cap430 - part.list430.length) : (part.cap600 - part.list600.length);
-        if (openCount <= 0) {
-          showToast('Target court is already full (4/4).');
-          return;
-        }
-        entry.slot = targetSlot;
-        saveWeek(currentWeekIso, weekState);
-        renderAll();
-        showToast('Promoted ' + getPlayer(entry.playerId).name + ' to ' + (targetSlot === '430' ? '4:30 PM' : '6:00 PM') + '.');
-      }
-
-      function setSessionCourtCount(sessionKey, count) {
-        if (!requireUnlock()) return;
-        if (sessionKey === '430') {
-          weekState.courts430Count = count;
-        } else {
-          weekState.courts600Count = count;
-        }
-        var part = getPartitionedEntries();
-        var activeIds = {};
-        part.list430.forEach(function (e) { activeIds[e.id] = '430'; });
-        part.list600.forEach(function (e) { activeIds[e.id] = '600'; });
-        weekState.entries.forEach(function (e) {
-          e.slot = activeIds[e.id] || null;
-        });
-
-        if (count > 0) {
-          var updatedPart = getPartitionedEntries();
-          var openSpots = sessionKey === '430'
-            ? (updatedPart.cap430 - updatedPart.list430.length)
-            : (updatedPart.cap600 - updatedPart.list600.length);
-          while (openSpots > 0) {
-            var nextSub = getEligibleSub(sessionKey, getPartitionedEntries());
-            if (!nextSub) break;
-            nextSub.slot = sessionKey;
-            openSpots--;
-          }
-        }
-
-        saveWeek(currentWeekIso, weekState);
-        renderAll();
-      }
-
-      /* Rendering */
-      function renderAll() {
-        renderHeaderSecurity();
-        document.getElementById('week-label').textContent = formatThursdayDate(currentWeekIso);
-        renderCalendarReminders();
-
-        var part = getPartitionedEntries();
-        renderSession('430', weekState.courts430Count, part.list430, part);
-        renderSession('600', weekState.courts600Count, part.list600, part);
-        renderSubQueue(part);
-        renderRosterDirectory(part);
-        renderMessagingPanel(part);
-      }
-
-      function renderHeaderSecurity() {
-        var secBar = document.getElementById('security-bar');
-        var pill = document.getElementById('mode-pill');
-        var btnUnlock = document.getElementById('btn-unlock-open');
-        var btnChangePin = document.getElementById('btn-change-pin');
-        var btnLock = document.getElementById('btn-lock-now');
-        var toolsBar = document.getElementById('organizer-tools-bar');
-        var pushPanel = document.getElementById('push-panel');
-        var btnToggleManage = document.getElementById('btn-toggle-manage');
-        var manageDrawer = document.getElementById('manage-roster-drawer');
-
-        if (!adminRevealed && !isUnlocked) {
-          secBar.style.display = 'none';
-          toolsBar.style.display = 'none';
-          pushPanel.style.display = 'none';
-          btnToggleManage.style.display = 'none';
-          manageDrawer.classList.remove('open');
-          return;
-        }
-
-        secBar.style.display = 'flex';
-        if (isUnlocked) {
-          pill.className = 'mode-pill unlocked';
-          pill.textContent = '🔓 Organizer Unlocked';
-          btnUnlock.style.display = 'none';
-          btnChangePin.style.display = 'inline-block';
-          btnLock.style.display = 'inline-block';
-          toolsBar.style.display = 'flex';
-          pushPanel.style.display = 'block';
-          btnToggleManage.style.display = 'inline-block';
-          manageDrawer.classList.toggle('open', manageDrawerOpen);
-        } else {
-          pill.className = 'mode-pill admin-ready';
-          pill.textContent = '🔒 View-Only Mode';
-          btnUnlock.style.display = 'inline-block';
-          btnChangePin.style.display = 'none';
-          btnLock.style.display = 'none';
-          toolsBar.style.display = 'none';
-          pushPanel.style.display = 'none';
-          btnToggleManage.style.display = 'none';
-          manageDrawer.classList.remove('open');
-        }
-      }
-
-      function renderCalendarReminders() {
-        var container = document.getElementById('cal-links-container');
-        var items = [
-          { label: 'Sun 6:00 PM Callout', title: 'Old Mans Doubles: Send Sun 6 PM Callout', start: '20261213T180000', end: '20261213T181500' },
-          { label: 'Wed 8:30 AM Booking Alert', title: 'Old Mans Doubles: Send Wed 8:30 AM Court Booking Text', start: '20261216T083000', end: '20261216T084500' },
-          { label: 'Wed 9:00 AM Reserve Courts', title: 'Old Mans Doubles: Reserve Thursday Courts at 9:00 AM EST', start: '20261216T090000', end: '20261216T091500' },
-          { label: 'Wed 10:00 AM Final Lineup', title: 'Old Mans Doubles: Send Wed 10:00 AM Final Lineup', start: '20261216T100000', end: '20261216T101500' }
-        ];
-
-        container.innerHTML = items.map(function (it) {
-          var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-            '&text=' + encodeURIComponent(it.title) +
-            '&dates=' + it.start + '/' + it.end +
-            '&ctz=America%2FNew_York' +
-            '&recur=RRULE%3AFREQ%3DWEEKLY';
-          return '<a class="cal-chip" href="' + url + '" target="_blank" rel="noopener noreferrer">+ ' + it.label + '</a>';
-        }).join('');
-      }
-
-      function renderSession(sessionKey, courtCount, slotted, part) {
-        var toggleWrap = document.getElementById('toggle-wrap-' + sessionKey);
-        if (toggleWrap) {
-          toggleWrap.style.display = isUnlocked ? 'inline-flex' : 'none';
-        }
-        document.querySelectorAll('.cnt-btn[data-session="' + sessionKey + '"]').forEach(function (btn) {
-          btn.classList.toggle('active', Number(btn.getAttribute('data-count')) === courtCount);
-          btn.disabled = !isUnlocked;
-        });
-
-        var cap = courtCount * 4;
-        var subEl = document.getElementById('sub-' + sessionKey);
-        var defaultNote = courtCount === 1 ? ' (Winter Default)' : '';
-        subEl.textContent = courtCount + ' Court' + (courtCount === 1 ? '' : 's') + defaultNote + ' • ' + slotted.length + ' / ' + cap + ' players';
-
-        var container = document.getElementById('courts-' + sessionKey);
-        if (courtCount === 0) {
-          container.innerHTML = '<div style="padding:14px; text-align:center; color:var(--slate-500); font-weight:700; font-size:0.86rem;">0 courts scheduled for this session.</div>';
-          return;
-        }
-
-        var eligibleSub = getEligibleSub(sessionKey, part);
-        var metaArr = sessionKey === '430' ? weekState.courts430Meta : weekState.courts600Meta;
-        var otherOpen = sessionKey === '430' ? (part.cap600 - part.list600.length) : (part.cap430 - part.list430.length);
-        var dis = isUnlocked ? '' : 'disabled';
-
-        var html = '';
-        for (var c = 0; c < courtCount; c++) {
-          var slice = slotted.slice(c * 4, (c + 1) * 4);
-          var count = slice.length;
-          var meta = metaArr[c] || { booked: false, courtNum: '', bookedBy: '' };
-          var headerTitle = getCourtHeaderLabel(sessionKey, c, courtCount, meta);
-
-          var pillClass = count === 4 ? 'pill-full' : (count === 3 ? 'pill-needs' : 'pill-open');
-          var pillText = count === 4 ? 'Full 4/4' : (count === 3 ? 'Needs 1 More' : (4 - count) + ' Open');
-
-          var subBannerHtml = '';
-          if (eligibleSub) {
-            var subPlayerName = getPlayer(eligibleSub.playerId).name;
-            subBannerHtml = '<div class="sub-rule-bar ready"><span>✓ Sub Ready: <strong>' + escapeHtml(subPlayerName) + '</strong> can step in if someone drops</span></div>';
-          } else {
-            subBannerHtml = '<div class="sub-rule-bar">' +
-              '<span>🔒 Sub Required: Player cannot drop until a sub is waiting.</span>' +
-              (isUnlocked
-                ? '<label class="override-label"><input type="checkbox" class="chk-override" ' + (emergencyOverride ? 'checked' : '') + ' /> Emergency Override (Force Drop)</label>'
-                : '') +
-              '</div>';
-          }
-
-          var bookingStripHtml = '';
-          if (isUnlocked || meta.booked || (meta.courtNum && meta.courtNum.trim()) || (meta.bookedBy && meta.bookedBy.trim())) {
-            bookingStripHtml = '<div class="booking-strip ' + (meta.booked ? 'booked' : '') + '">' +
-              '<div class="booking-inputs">' +
-                '<div class="mini-field">' +
-                  '<label>Actual Court #</label>' +
-                  '<input type="text" class="inp-court-meta" data-session="' + sessionKey + '" data-idx="' + c + '" data-field="courtNum" value="' + escapeHtml(meta.courtNum || '') + '" placeholder="e.g. Court 4" ' + dis + ' />' +
-                '</div>' +
-                '<div class="mini-field">' +
-                  '<label>Booked By</label>' +
-                  '<input type="text" class="inp-court-meta" data-session="' + sessionKey + '" data-idx="' + c + '" data-field="bookedBy" value="' + escapeHtml(meta.bookedBy || '') + '" placeholder="Wayne / Name" ' + dis + ' />' +
-                '</div>' +
-              '</div>' +
-              (isUnlocked
-                ? '<button type="button" class="btn-book-toggle ' + (meta.booked ? 'is-booked' : '') + '" data-toggle-book="' + sessionKey + '" data-idx="' + c + '">' + (meta.booked ? 'Booked ✓' : 'Mark Booked') + '</button>'
-                : '<span class="status-pill ' + (meta.booked ? 'pill-full' : 'pill-needs') + '">' + (meta.booked ? 'Booked ✓' : 'Pending Booking') + '</span>') +
-            '</div>';
-          }
-
-          html += '<div class="court-unit ' + (meta.booked ? 'is-booked' : '') + '">' +
-            '<div class="court-unit-top">' +
-              '<span class="court-unit-label" id="hdr-' + sessionKey + '-' + c + '">' + escapeHtml(headerTitle) + '</span>' +
-              '<span class="status-pill ' + pillClass + '">' + pillText + '</span>' +
-            '</div>' +
-            subBannerHtml +
-            bookingStripHtml +
-            '<div class="slot-list">';
-
-          for (var s = 0; s < 4; s++) {
-            var entry = slice[s];
-            if (entry) {
-              var player = getPlayer(entry.playerId);
-              var prefTag = entry.pref === 'EITHER'
-                ? '<span class="tag tag-either">Either Time</span>'
-                : '<span class="tag tag-only">' + (sessionKey === '430' ? '4:30 Only' : '6:00 Only') + '</span>';
-              var orgTag = player.isOrganizer ? '<span class="tag tag-org">Organizer</span>' : '';
-
-              var actionsHtml = '';
-              if (isUnlocked) {
-                if (entry.pref === 'EITHER' && otherOpen > 0) {
-                  actionsHtml += '<button type="button" class="btn-move" data-action="move" data-id="' + entry.id + '">Move ⇄</button>';
-                }
-                if (eligibleSub) {
-                  var nextSubName = getPlayer(eligibleSub.playerId).name;
-                  actionsHtml += '<button type="button" class="btn-sub-out" data-action="subout" data-id="' + entry.id + '">Sub Out (&rarr; ' + escapeHtml(nextSubName) + ')</button>';
-                } else {
-                  actionsHtml += '<button type="button" class="btn-need-sub" disabled>Need Sub to Drop</button>';
-                  if (emergencyOverride) {
-                    actionsHtml += '<button type="button" class="btn-force-drop" data-action="forcedrop" data-id="' + entry.id + '">Force Drop</button>';
-                  }
-                }
-              }
-
-              html += '<div class="slot-row">' +
-                '<div class="slot-left">' +
-                  '<span class="slot-num">' + (s + 1) + '</span>' +
-                  '<div>' +
-                    '<div class="player-name">' + escapeHtml(player.name) + '</div>' +
-                    '<div class="player-tags">' + orgTag + prefTag + '</div>' +
-                  '</div>' +
-                '</div>' +
-                '<div class="slot-actions">' + actionsHtml + '</div>' +
-              '</div>';
-            } else {
-              html += '<div class="slot-row empty">' +
-                '<div class="slot-left">' +
-                  '<span class="slot-num">' + (s + 1) + '</span>' +
-                  '<span style="font-size:0.84rem; font-weight:700;">Open Doubles Spot</span>' +
-                '</div>' +
-                '<span style="font-size:0.74rem; font-weight:800;">Open</span>' +
-              '</div>';
-            }
-          }
-
-          html += '</div></div>';
-        }
-
-        container.innerHTML = html;
-      }
-
-      function renderSubQueue(part) {
-        var subs = part.subs;
-        document.getElementById('sub-queue-badge').textContent = subs.length + ' Sub' + (subs.length === 1 ? '' : 's') + ' Waiting';
-
-        var eligibleFor600 = subs.filter(function (s) { return s.pref === 'EITHER' || s.pref === '600'; }).length;
-        var neededFor2nd600 = Math.max(0, 4 - eligibleFor600);
-        var noteEl = document.getElementById('sub-expansion-note');
-
-        if (weekState.courts600Count === 1) {
-          noteEl.textContent = neededFor2nd600 === 0
-            ? '🎾 4 subs are ready for 6:00 PM! Organizer can open a 2nd 6:00 PM court.'
-            : 'ℹ️ ' + neededFor2nd600 + ' more player' + (neededFor2nd600 === 1 ? ' is' : 's are') + ' needed to open a 2nd 6:00 PM court.';
-        } else {
-          noteEl.textContent = '🎾 2 Courts active at 6:00 PM. Waiting subs automatically step in if anyone drops.';
-        }
-
-        var listEl = document.getElementById('sub-queue-list');
-        if (subs.length === 0) {
-          listEl.innerHTML = '<div style="padding:14px; text-align:center; color:var(--slate-500); font-size:0.84rem; font-weight:700;">No subs waiting right now. Players on courts cannot drop until a sub joins.</div>';
-          return;
-        }
-
-        var open430 = part.cap430 - part.list430.length;
-        var open600 = part.cap600 - part.list600.length;
-
-        listEl.innerHTML = subs.map(function (s, idx) {
-          var p = getPlayer(s.playerId);
-          var prefTxt = s.pref === 'EITHER' ? 'Either Time' : (s.pref === '430' ? '4:30 Only' : '6:00 Only');
-          var btns = '';
-          if (isUnlocked) {
-            if (open430 > 0 && (s.pref === 'EITHER' || s.pref === '430')) {
-              btns += '<button type="button" class="btn-add-mini" data-promote="' + s.id + '" data-slot="430">+ 4:30</button>';
-            }
-            if (open600 > 0 && (s.pref === 'EITHER' || s.pref === '600')) {
-              btns += '<button type="button" class="btn-add-mini teal" data-promote="' + s.id + '" data-slot="600">+ 6:00</button>';
-            }
-            btns += '<button type="button" class="btn-force-drop" data-action="subout" data-id="' + s.id + '">Remove</button>';
-          }
-          return '<div class="sub-item">' +
-            '<div>' +
-              '<span style="font-weight:800; color:var(--ultra-navy);">Sub #' + (idx + 1) + ': ' + escapeHtml(p.name) + '</span> ' +
-              '<span class="tag tag-either">' + prefTxt + '</span>' +
-            '</div>' +
-            '<div class="slot-actions">' + btns + '</div>' +
-          '</div>';
-        }).join('');
-      }
-
-      function renderRosterDirectory(part) {
-        document.getElementById('roster-count-title').textContent = '🎾 Team Roster (' + rosterList.length + ' Players)';
-        var listEl = document.getElementById('roster-list');
-        var q = searchQuery.trim().toLowerCase();
-
-        var active430 = {};
-        var active600 = {};
-        var subPosMap = {};
-        part.list430.forEach(function (e) { active430[e.playerId] = true; });
-        part.list600.forEach(function (e) { active600[e.playerId] = true; });
-        part.subs.forEach(function (e, i) { subPosMap[e.playerId] = i + 1; });
-
-        var filtered = rosterList.filter(function (p) {
-          return !q || p.name.toLowerCase().indexOf(q) !== -1;
-        });
-
-        listEl.innerHTML = filtered.map(function (p) {
-          var rightHtml = '';
-          var delBtnHtml = (isUnlocked && !p.isOrganizer)
-            ? '<button type="button" class="btn-del-player" data-del-player="' + p.id + '" title="Delete player from roster">✕</button>'
-            : '';
-
-          if (active430[p.id]) {
-            rightHtml = '<div class="add-btns"><span class="status-chip st-430">In 4:30</span>' + delBtnHtml + '</div>';
-          } else if (active600[p.id]) {
-            rightHtml = '<div class="add-btns"><span class="status-chip st-600">In 6:00</span>' + delBtnHtml + '</div>';
-          } else if (subPosMap[p.id]) {
-            rightHtml = '<div class="add-btns"><span class="status-chip st-sub">Sub #' + subPosMap[p.id] + '</span>' + delBtnHtml + '</div>';
-          } else if (isUnlocked) {
-            rightHtml = '<div class="add-btns">' +
-              '<button type="button" class="btn-add-mini" data-add-player="' + p.id + '" data-pref="430">+ 4:30</button>' +
-              '<button type="button" class="btn-add-mini teal" data-add-player="' + p.id + '" data-pref="600">+ 6:00</button>' +
-              '<button type="button" class="btn-add-mini" data-add-player="' + p.id + '" data-pref="EITHER">+ Either</button>' +
-              delBtnHtml +
-            '</div>';
-          } else {
-            rightHtml = '<span style="font-size:0.72rem; color:var(--slate-500); font-weight:700;">Available</span>';
-          }
-
-          return '<div class="roster-row">' +
-            '<div class="roster-info">' +
-              '<span class="roster-name">' + escapeHtml(p.name) + (p.isOrganizer ? ' <span class="tag tag-org">Organizer</span>' : '') + '</span>' +
-              '<span class="roster-phone">' + maskPhone(p.phone) + '</span>' +
-            '</div>' +
-            rightHtml +
-          '</div>';
-        }).join('');
-      }
-
-      function getTargetRecipients(part) {
-        if (currentMsgMode === 'WED_830') {
-          var inIds = {};
-          part.list430.forEach(function (e) { inIds[e.playerId] = true; });
-          part.list600.forEach(function (e) { inIds[e.playerId] = true; });
-          return rosterList.filter(function (p) {
-            return !p.isOrganizer && inIds[p.id];
-          });
-        }
-        return rosterList.filter(function (p) { return !p.isOrganizer; });
-      }
-
-      function buildMessageBody(part) {
-        var shortDate = formatShortDate(currentWeekIso);
-        var lines = [];
-
-        if (currentMsgMode === 'TONIGHT_PUSH') {
-          var urlVal = (document.getElementById('app-url-input').value || '').trim();
-          lines.push('🎾 OLD MANS DOUBLES YOUNG BUCKS ALLOWED — Thu, ' + shortDate + ' Roll Call');
-          lines.push('');
-          if (weekState.courts430Count > 0) {
-            var lbl430 = getCourtHeaderLabel('430', 0, weekState.courts430Count, weekState.courts430Meta[0]);
-            var names430 = part.list430.map(function (e) { return getPlayer(e.playerId).name; });
-            lines.push('• ' + lbl430 + ' (' + names430.length + '/4): ' + (names430.length ? names430.join(', ') : 'Open'));
-          }
-          for (var c0 = 0; c0 < weekState.courts600Count; c0++) {
-            var lbl600 = getCourtHeaderLabel('600', c0, weekState.courts600Count, weekState.courts600Meta[c0]);
-            var slice600 = part.list600.slice(c0 * 4, (c0 + 1) * 4).map(function (e) { return getPlayer(e.playerId).name; });
-            lines.push('• ' + lbl600 + ' (' + slice600.length + '/4): ' + (slice600.length ? slice600.join(', ') : 'Open'));
-          }
-          if (part.subs.length > 0) {
-            lines.push('• Sub Queue: ' + part.subs.map(function (s, i) { return '#' + (i + 1) + ' ' + getPlayer(s.playerId).name; }).join(', '));
-          }
-          var eligible600Subs = part.subs.filter(function (s) { return s.pref === 'EITHER' || s.pref === '600'; }).length;
-          var neededFor2nd = Math.max(0, 4 - eligible600Subs);
-          if (weekState.courts600Count === 1 && neededFor2nd > 0) {
-            lines.push('');
-            lines.push('📢 Need ' + neededFor2nd + ' more player' + (neededFor2nd === 1 ? '' : 's') + ' to open a 2nd 6:00 PM court — reply if you want in or on the Sub list!');
-          }
-          if (urlVal) {
-            lines.push('');
-            lines.push('📲 View Live Courts & Roster: ' + urlVal);
-          }
-        } else if (currentMsgMode === 'SUN_CALLOUT') {
-          lines.push('🎾 OLD MANS DOUBLES YOUNG BUCKS ALLOWED — Thu, ' + shortDate);
-          lines.push('');
-          lines.push('Reply if you are IN for Thursday night doubles:');
-          lines.push('• 4:30 PM');
-          lines.push('• 6:00 PM');
-          lines.push('• Either Time');
-          lines.push('');
-          lines.push('First replies fill the courts (4 per court); extras go on the Sub list!');
-        } else if (currentMsgMode === 'WED_830') {
-          lines.push('⏰ WED 8:30 AM COURT BOOKING REMINDER — Thu, ' + shortDate);
-          lines.push('');
-          lines.push('Courts open at 9:00 AM EST sharp! Since you are IN this week, can one of you grab the extra court at 9:00 AM while Wayne books his?');
-          lines.push('');
-          lines.push('Reply once booked with your court #!');
-        } else if (currentMsgMode === 'WED_1000') {
-          lines.push('✅ FINAL LINEUP & COURTS — Old Mans Doubles (Thu, ' + shortDate + ')');
-          lines.push('');
-          if (weekState.courts430Count > 0) {
-            var fLbl430 = getCourtHeaderLabel('430', 0, weekState.courts430Count, weekState.courts430Meta[0]);
-            var fNames430 = part.list430.map(function (e) { return getPlayer(e.playerId).name; });
-            lines.push('• ' + fLbl430 + ': ' + (fNames430.length ? fNames430.join(', ') : 'Open'));
-          }
-          for (var c = 0; c < weekState.courts600Count; c++) {
-            var fLbl600 = getCourtHeaderLabel('600', c, weekState.courts600Count, weekState.courts600Meta[c]);
-            var fSlice600 = part.list600.slice(c * 4, (c + 1) * 4).map(function (e) { return getPlayer(e.playerId).name; });
-            lines.push('• ' + fLbl600 + ': ' + (fSlice600.length ? fSlice600.join(', ') : 'Open'));
-          }
-          if (part.subs.length > 0) {
-            lines.push('');
-            lines.push('📋 Subs: ' + part.subs.map(function (s, i) { return '#' + (i + 1) + ' ' + getPlayer(s.playerId).name; }).join(', '));
-          }
-        } else {
-          if (lastSubSwapEvent && lastSubSwapEvent.type === 'SWAP') {
-            var tStr = lastSubSwapEvent.slot === '430' ? '4:30 PM' : '6:00 PM';
-            lines.push('🔄 SUB SWAP UPDATE — Old Mans Doubles (Thu, ' + shortDate + ')');
-            lines.push('');
-            lines.push(lastSubSwapEvent.outName + ' subbed out of ' + tStr + ', and ' + lastSubSwapEvent.inName + ' has stepped in!');
-            lines.push('');
-            if (part.subs.length === 0) {
-              lines.push('📋 Sub Queue is now empty — reply if you can be on standby as a sub (players can only drop when a sub is waiting).');
-            } else {
-              lines.push('📋 Waiting Subs: ' + part.subs.map(function (s) { return getPlayer(s.playerId).name; }).join(', '));
-            }
-          } else {
-            lines.push('🚨 SUB / OPEN SPOT UPDATE — Old Mans Doubles (Thu, ' + shortDate + ')');
-            lines.push('');
-            var open430 = part.cap430 - part.list430.length;
-            var open600 = part.cap600 - part.list600.length;
-            if (open430 <= 0 && open600 <= 0) {
-              lines.push('Both courts are currently FULL (4/4). Reply if you can jump on the Sub list!');
-            } else {
-              if (open430 > 0) lines.push('• 4:30 PM: Need ' + open430 + ' player' + (open430 > 1 ? 's' : '') + '!');
-              if (open600 > 0) lines.push('• 6:00 PM: Need ' + open600 + ' player' + (open600 > 1 ? 's' : '') + '!');
-              lines.push('');
-              lines.push('First reply claims the spot!');
-            }
-          }
-        }
-
-        return lines.join('\n');
-      }
-
-      function renderMessagingPanel(part) {
-        if (!isUnlocked) return;
-        document.getElementById('plat-ios').classList.toggle('active', platform === 'ios');
-        document.getElementById('plat-android').classList.toggle('active', platform === 'android');
-
-        document.querySelectorAll('.mode-btn').forEach(function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-mode') === currentMsgMode);
-        });
-
-        var urlBox = document.getElementById('app-url-box');
-        urlBox.classList.toggle('visible', currentMsgMode === 'TONIGHT_PUSH');
-
-        var recipients = getTargetRecipients(part);
-        var recEl = document.getElementById('recipient-summary');
-        if (currentMsgMode === 'WED_830') {
-          var names = recipients.map(function (r) { return r.name.split(' ')[0]; });
-          recEl.textContent = 'Recipients ("In" Players Only, ' + recipients.length + '): ' + (names.length ? names.join(', ') : 'None yet');
-        } else {
-          recEl.textContent = 'Recipients: All ' + recipients.length + ' Teammates (' + (platform === 'ios' ? 'iPhone iOS Group SMS' : 'Android Pixel Group SMS') + ' / WhatsApp)';
-        }
-
-        document.getElementById('msg-preview').value = buildMessageBody(part);
-      }
-
-      /* PIN Modal */
-      function openPinModal(mode) {
-        pinModalMode = mode;
-        var modal = document.getElementById('pin-modal');
-        var title = document.getElementById('modal-title');
-        var desc = document.getElementById('modal-desc');
-        var field = document.getElementById('pin-field');
-
-        field.value = '';
-        if (mode === 'UNLOCK') {
-          title.textContent = 'Unlock Organizer Controls';
-          desc.textContent = 'Enter your Organizer PIN to manage sign-ups, add/delete players, mix foursomes, book courts, or send group texts.';
-        } else {
-          title.textContent = 'Change Organizer PIN';
-          desc.textContent = 'Enter a new 4 to 8 digit PIN to save in this browser.';
-        }
-
-        modal.classList.add('open');
-        setTimeout(function () { field.focus(); }, 60);
-      }
-
-      function closePinModal() {
-        document.getElementById('pin-modal').classList.remove('open');
-      }
-
-      function submitPinModal() {
-        var val = document.getElementById('pin-field').value.trim();
-        if (pinModalMode === 'UNLOCK') {
-          if (val === getSavedPin()) {
-            isUnlocked = true;
-            adminRevealed = true;
-            closePinModal();
-            renderAll();
-            showToast('Organizer Unlocked!');
-          } else {
-            showToast('Incorrect PIN. Try again.');
-            document.getElementById('pin-field').value = '';
-            document.getElementById('pin-field').focus();
-          }
-        } else {
-          if (val.length < 4) {
-            showToast('PIN must be at least 4 digits.');
-            return;
-          }
-          localStorage.setItem(KEY_PIN, val);
-          closePinModal();
-          showToast('Organizer PIN updated!');
-        }
-      }
-
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      /* Secret 5-Tap Banner Gesture */
-      document.getElementById('secret-banner-trigger').addEventListener('click', function () {
-        if (adminRevealed || isUnlocked) return;
-        bannerTapCount++;
-        clearTimeout(bannerTapTimer);
-        if (bannerTapCount >= 5) {
-          bannerTapCount = 0;
-          adminRevealed = true;
-          renderHeaderSecurity();
-          openPinModal('UNLOCK');
-        } else {
-          bannerTapTimer = setTimeout(function () {
-            bannerTapCount = 0;
-          }, 2200);
-        }
-      });
-
-      /* Event Listeners */
-      document.getElementById('btn-unlock-open').addEventListener('click', function () {
-        openPinModal('UNLOCK');
-      });
-
-      document.getElementById('btn-change-pin').addEventListener('click', function () {
-        if (requireUnlock()) openPinModal('CHANGE');
-      });
-
-      document.getElementById('btn-lock-now').addEventListener('click', function () {
-        isUnlocked = false;
-        emergencyOverride = false;
-        manageDrawerOpen = false;
-        adminRevealed = checkAdminParam();
-        renderAll();
-        showToast('Locked in View-Only Mode.');
-      });
-
-      document.getElementById('btn-modal-cancel').addEventListener('click', closePinModal);
-      document.getElementById('btn-modal-submit').addEventListener('click', submitPinModal);
-      document.getElementById('pin-field').addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') submitPinModal();
-      });
-
-      document.getElementById('btn-prev-week').addEventListener('click', function () {
-        currentWeekIso = shiftWeek(currentWeekIso, -7);
-        weekState = loadWeek(currentWeekIso);
-        lastSubSwapEvent = null;
-        renderAll();
-      });
-
-      document.getElementById('btn-next-week').addEventListener('click', function () {
-        currentWeekIso = shiftWeek(currentWeekIso, 7);
-        weekState = loadWeek(currentWeekIso);
-        lastSubSwapEvent = null;
-        renderAll();
-      });
-
-      document.getElementById('btn-mix-foursomes').addEventListener('click', mixFoursomesControlled);
-      document.getElementById('btn-save-history').addEventListener('click', saveCurrentWeekToHistory);
-
-      document.getElementById('btn-restore-dec17').addEventListener('click', function () {
-        if (!requireUnlock()) return;
-        currentWeekIso = DEC17_ISO;
-        weekState = buildDec17Seed();
-        saveWeek(currentWeekIso, weekState);
-        lastSubSwapEvent = null;
-        renderAll();
-        showToast('Loaded Thursday, Dec 17, 2026 Lineup.');
-      });
-
-      document.getElementById('btn-reset-week').addEventListener('click', function () {
-        if (!requireUnlock()) return;
-        weekState = buildEmptyWeek();
-        saveWeek(currentWeekIso, weekState);
-        lastSubSwapEvent = null;
-        renderAll();
-        showToast('Week cleared for Sunday callout!');
-      });
-
-      document.getElementById('btn-toggle-manage').addEventListener('click', function () {
-        if (!requireUnlock()) return;
-        manageDrawerOpen = !manageDrawerOpen;
-        document.getElementById('manage-roster-drawer').classList.toggle('open', manageDrawerOpen);
-      });
-
-      document.getElementById('btn-add-new-player').addEventListener('click', addNewRosterPlayer);
-      document.getElementById('new-player-phone').addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') addNewRosterPlayer();
-      });
-      document.getElementById('btn-restore-default-roster').addEventListener('click', restoreDefaultRoster);
-
-      document.querySelectorAll('.cnt-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setSessionCourtCount(btn.getAttribute('data-session'), Number(btn.getAttribute('data-count')));
-        });
-      });
-
-      document.getElementById('roster-search').addEventListener('input', function (e) {
-        searchQuery = e.target.value;
-        renderRosterDirectory(getPartitionedEntries());
-      });
-
-      document.getElementById('roster-list').addEventListener('click', function (e) {
-        var delBtn = e.target.closest('button[data-del-player]');
-        if (delBtn) {
-          deleteRosterPlayer(delBtn.getAttribute('data-del-player'));
-          return;
-        }
-        var btn = e.target.closest('button[data-add-player]');
-        if (!btn) return;
-        addPlayerEntry(btn.getAttribute('data-add-player'), btn.getAttribute('data-pref'));
-      });
-
-      document.querySelector('.main-grid').addEventListener('click', function (e) {
-        var bookBtn = e.target.closest('button[data-toggle-book]');
-        if (bookBtn) {
-          if (!requireUnlock()) return;
-          var sess = bookBtn.getAttribute('data-toggle-book');
-          var idx = Number(bookBtn.getAttribute('data-idx'));
-          var metaArr = sess === '430' ? weekState.courts430Meta : weekState.courts600Meta;
-          if (!metaArr[idx]) metaArr[idx] = { booked: false, courtNum: '', bookedBy: '' };
-          metaArr[idx].booked = !metaArr[idx].booked;
-          saveWeek(currentWeekIso, weekState);
-          renderAll();
-          showToast(metaArr[idx].booked ? 'Court marked Booked ✓' : 'Court marked Pending');
-          return;
-        }
-
-        var promBtn = e.target.closest('button[data-promote]');
-        if (promBtn) {
-          promoteSubManually(promBtn.getAttribute('data-promote'), promBtn.getAttribute('data-slot'));
-          return;
-        }
-
-        var actBtn = e.target.closest('button[data-action]');
-        if (!actBtn) return;
-        var act = actBtn.getAttribute('data-action');
-        var id = actBtn.getAttribute('data-id');
-        if (act === 'subout') handleDropOrSubOut(id, false);
-        else if (act === 'forcedrop') handleDropOrSubOut(id, true);
-        else if (act === 'move') moveEitherPlayer(id);
-      });
-
-      document.querySelector('.main-grid').addEventListener('change', function (e) {
-        if (e.target.classList.contains('chk-override')) {
-          if (!requireUnlock()) {
-            e.target.checked = false;
-            return;
-          }
-          emergencyOverride = e.target.checked;
-          renderAll();
-          showToast(emergencyOverride ? 'Emergency Override ON (Force Drop enabled)' : 'Emergency Override OFF');
-        }
-      });
-
-      document.querySelector('.main-grid').addEventListener('input', function (e) {
-        if (!e.target.classList.contains('inp-court-meta')) return;
-        if (!isUnlocked) return;
-        var sess = e.target.getAttribute('data-session');
-        var idx = Number(e.target.getAttribute('data-idx'));
-        var field = e.target.getAttribute('data-field');
-        var metaArr = sess === '430' ? weekState.courts430Meta : weekState.courts600Meta;
-        if (!metaArr[idx]) metaArr[idx] = { booked: false, courtNum: '', bookedBy: '' };
-        metaArr[idx][field] = e.target.value;
-        saveWeek(currentWeekIso, weekState);
-
-        var totalCourts = sess === '430' ? weekState.courts430Count : weekState.courts600Count;
-        var hdrEl = document.getElementById('hdr-' + sess + '-' + idx);
-        if (hdrEl) {
-          hdrEl.textContent = getCourtHeaderLabel(sess, idx, totalCourts, metaArr[idx]);
-        }
-        renderMessagingPanel(getPartitionedEntries());
-      });
-
-      var appUrlInput = document.getElementById('app-url-input');
-      appUrlInput.value = getDefaultAppUrl();
-      appUrlInput.addEventListener('input', function () {
-        localStorage.setItem(KEY_APP_URL, appUrlInput.value.trim());
-        renderMessagingPanel(getPartitionedEntries());
-      });
-
-      document.getElementById('plat-ios').addEventListener('click', function () {
-        platform = 'ios';
-        localStorage.setItem(KEY_PLATFORM, 'ios');
-        renderMessagingPanel(getPartitionedEntries());
-      });
-
-      document.getElementById('plat-android').addEventListener('click', function () {
-        platform = 'android';
-        localStorage.setItem(KEY_PLATFORM, 'android');
-        renderMessagingPanel(getPartitionedEntries());
-      });
-
-      document.querySelectorAll('.mode-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          currentMsgMode = btn.getAttribute('data-mode');
-          renderMessagingPanel(getPartitionedEntries());
-        });
-      });
-
-      document.getElementById('btn-copy-msg').addEventListener('click', function () {
-        if (!requireUnlock()) return;
-        var ta = document.getElementById('msg-preview');
-        ta.select();
-        ta.setSelectionRange(0, 99999);
-        document.execCommand('copy');
-        showToast('Message copied to clipboard!');
-      });
-
-      document.getElementById('btn-send-sms').addEventListener('click', function () {
-        if (!requireUnlock()) return;
-        var part = getPartitionedEntries();
-        var recipients = getTargetRecipients(part);
-        if (recipients.length === 0) {
-          showToast('No recipients available for this message.');
-          return;
-        }
-        var body = encodeURIComponent(document.getElementById('msg-preview').value);
-        var nums = recipients.map(function (r) { return r.phone; }).join(',');
-        var smsUri = (platform === 'ios')
-          ? ('sms://open?addresses=' + nums + '&body=' + body)
-          : ('sms:' + nums + '?body=' + body);
-        window.location.href = smsUri;
-      });
-
-      document.getElementById('btn-send-wa').addEventListener('click', function () {
-        if (!requireUnlock()) return;
-        var body = encodeURIComponent(document.getElementById('msg-preview').value);
-        window.open('https://api.whatsapp.com/send?text=' + body, '_blank', 'noopener,noreferrer');
-      });
-
-      /* Initial Boot */
+    });
+  }
+  function toggleAdminLock() {
+    if (isAdmin) {
+      isAdmin = false;
+      document.body.classList.remove('is-admin');
+      document.getElementById('unlockBtn').textContent = 'Unlock Organizer';
       renderAll();
-    })();
-  </script>
+      return;
+    }
+    const pin = prompt('Enter Organizer PIN:');
+    if (pin === ADMIN_PIN) {
+      isAdmin = true;
+      document.body.classList.add('is-admin');
+      document.getElementById('unlockBtn').textContent = 'Lock Organizer';
+      showToast('Organizer Mode Unlocked');
+      renderAll();
+    } else if (pin !== null) {
+      showToast('Incorrect PIN');
+    }
+  }
+
+  // Partitioning logic
+  function getPartitioned() {
+    const sorted = [...weekData.entries].sort((a, b) => (a.order || 0) - (b.order || 0));
+    const cap430 = weekData.courts430Count * 4;
+    const cap600 = weekData.courts600Count * 4;
+    const c430 = [], c600 = [], subs = [];
+
+    for (const e of sorted) {
+      if (e.slot === '430' && c430.length < cap430) c430.push(e);
+      else if (e.slot === '600' && c600.length < cap600) c600.push(e);
+      else if (e.slot === 'SUB') subs.push(e);
+      else {
+        if (e.pref === '430' && c430.length < cap430) { e.slot = '430'; c430.push(e); }
+        else if (e.pref === '600' && c600.length < cap600) { e.slot = '600'; c600.push(e); }
+        else if (e.pref === 'EITHER' && c430.length < cap430) { e.slot = '430'; c430.push(e); }
+        else if (e.pref === 'EITHER' && c600.length < cap600) { e.slot = '600'; c600.push(e); }
+        else { e.slot = 'SUB'; subs.push(e); }
+      }
+    }
+    return { c430, c600, subs };
+  }
+  function getEligibleSub(vacatedSlot, subs) {
+    return subs.find(s => s.pref === 'EITHER' || s.pref === vacatedSlot) || null;
+  }
+
+  // Sign-Up & Sub-Out Actions
+  function nextOrder() {
+    return weekData.entries.reduce((m, e) => Math.max(m, e.order || 0), 0) + 1;
+  }
+  async function signUpPlayer(playerId, pref) {
+    const existing = weekData.entries.find(e => e.playerId === playerId);
+    if (existing) {
+      existing.pref = pref;
+      showToast(`${getPlayer(playerId).name} updated to ${pref === 'EITHER' ? 'Either Time' : pref === '430' ? '4:30 PM' : '6:00 PM'}`);
+    } else {
+      const { c430, c600 } = getPartitioned();
+      const cap430 = weekData.courts430Count * 4;
+      const cap600 = weekData.courts600Count * 4;
+      let slot = 'SUB';
+      if (pref === '430' && c430.length < cap430) slot = '430';
+      else if (pref === '600' && c600.length < cap600) slot = '600';
+      else if (pref === 'EITHER') {
+        if (c430.length < cap430) slot = '430';
+        else if (c600.length < cap600) slot = '600';
+      }
+      weekData.entries.push({ id: `e_${Date.now()}_${Math.floor(Math.random()*999)}`, playerId, pref, slot, order: nextOrder() });
+      showToast(slot === 'SUB' ? `${getPlayer(playerId).name} added to Sub Queue` : `${getPlayer(playerId).name} confirmed for ${slot === '430' ? '4:30 PM' : '6:00 PM'}!`);
+    }
+    await saveWeekToFirebase();
+    renderAll();
+  }
+  async function dropOrSubOut(playerId, forceAdmin = false) {
+    const idx = weekData.entries.findIndex(e => e.playerId === playerId);
+    if (idx === -1) return;
+    const entry = weekData.entries[idx];
+    const { subs } = getPartitioned();
+
+    if (entry.slot !== 'SUB') {
+      const match = getEligibleSub(entry.slot, subs);
+      const override = forceAdmin && document.getElementById('overrideToggle').checked;
+      if (!match && !override) {
+        alert(`Sub required to drop out! No eligible sub is waiting for ${entry.slot === '430' ? '4:30 PM' : '6:00 PM'}.`);
+        return;
+      }
+      const vacatedSlot = entry.slot;
+      weekData.entries.splice(idx, 1);
+      if (match) {
+        match.slot = vacatedSlot;
+        showToast(`${getPlayer(match.playerId).name} stepped in for ${getPlayer(playerId).name}!`);
+      } else {
+        showToast(`${getPlayer(playerId).name} removed (Override).`);
+      }
+    } else {
+      weekData.entries.splice(idx, 1);
+      showToast(`${getPlayer(playerId).name} removed from Sub Queue.`);
+    }
+    await saveWeekToFirebase();
+    renderAll();
+  }
+
+  // Self-service bindings
+  function saveSelectedPlayer() {
+    const id = document.getElementById('selfPlayerSelect').value;
+    localStorage.setItem('omd_self_player', id);
+    renderSelfService();
+  }
+  function selfSignUp(pref) {
+    const id = document.getElementById('selfPlayerSelect').value;
+    if (!id) { showToast('Pick your name first'); return; }
+    signUpPlayer(id, pref);
+  }
+  function selfDropOrSubOut() {
+    const id = document.getElementById('selfPlayerSelect').value;
+    if (!id) return;
+    dropOrSubOut(id, false);
+  }
+
+  // Admin Court & Roster Controls
+  async function adjustCourts(slot, delta) {
+    if (slot === '430') weekData.courts430Count = Math.max(1, weekData.courts430Count + delta);
+    else weekData.courts600Count = Math.max(1, weekData.courts600Count + delta);
+    weekData = normalizeWeek(weekData);
+    await saveWeekToFirebase();
+    renderAll();
+  }
+  async function updateMeta(slot, idx, field, val) {
+    const arr = slot === '430' ? weekData.courts430Meta : weekData.courts600Meta;
+    if (!arr[idx]) arr[idx] = { booked: false, courtNum: '', bookedBy: '' };
+    arr[idx][field] = val;
+    await saveWeekToFirebase();
+    renderAll();
+  }
+  function shuffleArray(a) {
+    const arr = [...a];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+  async function mixFoursomes() {
+    const { c430, c600 } = getPartitioned();
+    const confirmed = [...c430, ...c600];
+    const cap430 = weekData.courts430Count * 4;
+    const locked430 = confirmed.filter(e => e.pref === '430');
+    const locked600 = confirmed.filter(e => e.pref === '600');
+    const either = shuffleArray(confirmed.filter(e => e.pref === 'EITHER'));
+    const next430 = [...locked430];
+    const next600 = [...locked600];
+    for (const e of either) {
+      if (next430.length < cap430) next430.push(e);
+      else next600.push(e);
+    }
+    let ord = 1;
+    next430.forEach(e => { e.slot = '430'; e.order = ord++; });
+    next600.forEach(e => { e.slot = '600'; e.order = ord++; });
+    await saveWeekToFirebase();
+    showToast('Foursomes mixed (time preferences kept)!');
+    renderAll();
+  }
+  async function promptAddPlayer() {
+    const name = prompt('Player name:');
+    if (!name || !name.trim()) return;
+    const phone = prompt('10-digit phone number:') || '';
+    roster.push({ id: `p_${Date.now()}`, name: name.trim(), phone: phone.replace(/\D/g, '') });
+    roster.sort((a, b) => a.name.localeCompare(b.name));
+    await saveRosterToFirebase();
+    renderAll();
+  }
+  async function deletePlayer(id) {
+    if (!confirm(`Remove ${getPlayer(id).name} from the roster?`)) return;
+    roster = roster.filter(p => p.id !== id);
+    weekData.entries = weekData.entries.filter(e => e.playerId !== id);
+    await saveRosterToFirebase();
+    await saveWeekToFirebase();
+    renderAll();
+  }
+
+  // Week Navigation & Calendar Links
+  function shiftWeek(days) {
+    const [y, m, d] = currentIso.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    dt.setDate(dt.getDate() + days);
+    currentIso = toIso(dt);
+    loadWeekFromFirebase(currentIso);
+  }
+  function makeCalLink(title, details, rruleDay, startHHMM) {
+    const dt = new Date();
+    const t = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details)}&recur=${encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY=' + rruleDay)}`;
+    return t;
+  }
+
+  // Rendering
+  function renderAll() {
+    document.getElementById('weekLabel').textContent = formatThuLabel(currentIso);
+    const { c430, c600, subs } = getPartitioned();
+    renderSession('430', c430, subs, 'courts430Container', 'sub430Text');
+    renderSession('600', c600, subs, 'courts600Container', 'sub600Text');
+    renderSubs(subs);
+    renderSelfService();
+    renderRoster();
+    if (isAdmin) updatePushPreview();
+  }
+  function renderSelfService() {
+    const sel = document.getElementById('selfPlayerSelect');
+    const saved = localStorage.getItem('omd_self_player') || '';
+    const currentVal = sel.value || saved;
+    sel.innerHTML = `<option value="">-- Select Your Name --</option>` +
+      roster.map(p => `<option value="${p.id}" ${p.id === currentVal ? 'selected' : ''}>${p.name}</option>`).join('');
+
+    const btn = document.getElementById('selfDropBtn');
+    const line = document.getElementById('selfStatusLine');
+    if (!sel.value) {
+      btn.style.display = 'none';
+      line.textContent = 'Pick your name above to sign up or check your status for ' + formatThuLabel(currentIso) + '.';
+      return;
+    }
+    const entry = weekData.entries.find(e => e.playerId === sel.value);
+    if (!entry) {
+      btn.style.display = 'none';
+      line.textContent = `${getPlayer(sel.value).name}: Not signed up yet for ${formatThuLabel(currentIso)}.`;
+    } else if (entry.slot === 'SUB') {
+      btn.style.display = 'inline-block';
+      btn.textContent = 'Leave Sub Queue';
+      line.textContent = `${getPlayer(sel.value).name}: Currently in the Sub Queue (${entry.pref === 'EITHER' ? 'Either Time' : entry.pref === '430' ? '4:30 PM' : '6:00 PM'}).`;
+    } else {
+      btn.style.display = 'inline-block';
+      btn.textContent = 'Sub Out / Drop';
+      line.textContent = `${getPlayer(sel.value).name}: Confirmed IN for ${entry.slot === '430' ? '4:30 PM' : '6:00 PM'}!`;
+    }
+  }
+  function renderSession(slot, list, subs, containerId, subTextId) {
+    const count = slot === '430' ? weekData.courts430Count : weekData.courts600Count;
+    const metaArr = slot === '430' ? weekData.courts430Meta : weekData.courts600Meta;
+    document.getElementById(subTextId).textContent = `${count} Court${count > 1 ? 's' : ''} • ${list.length} / ${count * 4} players`;
+
+    const el = document.getElementById(containerId);
+    let html = '';
+    for (let c = 0; c < count; c++) {
+      const slice = list.slice(c * 4, c * 4 + 4);
+      const meta = metaArr[c] || { booked: false, courtNum: '', bookedBy: '' };
+      const eligible = getEligibleSub(slot, subs);
+      const title = slot === '430' ? (count > 1 ? `4:30 PM Court ${c + 1}` : '4:30 PM Court') : (count > 1 ? `6:00 PM Court ${c + 1}` : '6:00 PM Court');
+
+      html += `<div class="court-box">
+        <div class="court-top">
+          <strong>${title}</strong>
+          <span class="badge ${slice.length === 4 ? 'badge-green' : 'badge-gray'}">${slice.length === 4 ? 'Full 4/4' : `${slice.length}/4 Spots`}</span>
+        </div>
+        ${eligible ? `<div class="sub-ready-banner">✓ Sub Ready: ${getPlayer(eligible.playerId).name} can step in if someone drops</div>` : ''}
+        <div class="court-meta">
+          <span>Court #: <strong>${meta.courtNum || 'TBD'}</strong></span>
+          <span>Booked by: <strong>${meta.bookedBy || '—'}</strong></span>
+          <span class="badge ${meta.booked ? 'badge-green' : 'badge-amber'}">${meta.booked ? 'Booked ✓' : 'Pending Booking'}</span>
+          <div class="admin-only" style="gap:6px;align-items:center;flex-wrap:wrap;">
+            <input type="text" placeholder="e.g. Court 4" value="${meta.courtNum || ''}" onchange="updateMeta('${slot}', ${c}, 'courtNum', this.value)" />
+            <input type="text" placeholder="Booked by" value="${meta.bookedBy || ''}" onchange="updateMeta('${slot}', ${c}, 'bookedBy', this.value)" />
+            <button class="btn btn-sm" onclick="updateMeta('${slot}', ${c}, 'booked', ${!meta.booked})">${meta.booked ? 'Unbook' : 'Mark Booked'}</button>
+          </div>
+        </div>`;
+
+      for (let i = 0; i < 4; i++) {
+        const e = slice[i];
+        if (e) {
+          const p = getPlayer(e.playerId);
+          html += `<div class="slot-row">
+            <div class="slot-left">
+              <div class="slot-num">${i + 1}</div>
+              <div>
+                <div class="player-name">${p.name}</div>
+                <div class="player-tags">
+                  ${p.isOrganizer ? `<span class="badge badge-green">Organizer</span>` : ''}
+                  <span class="badge badge-blue">${e.pref === 'EITHER' ? 'Either Time' : e.pref === '430' ? '4:30 Only' : '6:00 Only'}</span>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-danger admin-only" onclick="dropOrSubOut('${p.id}', true)">Drop</button>
+          </div>`;
+        } else {
+          html += `<div class="slot-row">
+            <div class="slot-left">
+              <div class="slot-num empty">${i + 1}</div>
+              <div style="color:var(--muted);font-size:0.88rem;">Open Spot</div>
+            </div>
+          </div>`;
+        }
+      }
+      html += `</div>`;
+    }
+    el.innerHTML = html;
+  }
+  function renderSubs(subs) {
+    document.getElementById('subCountBadge').textContent = `${subs.length} Sub${subs.length === 1 ? '' : 's'} Waiting`;
+    const needed = 4 - (subs.filter(s => s.pref === '600' || s.pref === 'EITHER').length % 4);
+    document.getElementById('expandNote').textContent =
+      subs.length === 0 ? '4 more players are needed to open a 2nd 6:00 PM court.' :
+      `${needed === 4 ? 0 : needed} more player${needed === 1 ? '' : 's'} needed to open a 2nd 6:00 PM court.`;
+
+    const el = document.getElementById('subQueueContainer');
+    if (subs.length === 0) {
+      el.innerHTML = `<div style="color:var(--muted);font-size:0.88rem;">No players currently in the sub queue.</div>`;
+      return;
+    }
+    el.innerHTML = subs.map((s, idx) => {
+      const p = getPlayer(s.playerId);
+      return `<div class="slot-row">
+        <div class="slot-left">
+          <strong>Sub #${idx + 1}: ${p.name}</strong>
+          <span class="badge badge-gray">${s.pref === 'EITHER' ? 'Either Time' : s.pref === '430' ? '4:30 Only' : '6:00 Only'}</span>
+        </div>
+        <button class="btn btn-sm btn-danger admin-only" onclick="dropOrSubOut('${p.id}', true)">Remove</button>
+      </div>`;
+    }).join('');
+  }
+  function renderRoster() {
+    document.getElementById('rosterTitle').textContent = `🎾 Team Roster (${roster.length} Players)`;
+    const q = (document.getElementById('rosterSearch').value || '').toLowerCase();
+    const { c430, c600, subs } = getPartitioned();
+    const statusMap = {};
+    c430.forEach(e => statusMap[e.playerId] = { label: 'In 4:30', cls: 'badge-blue' });
+    c600.forEach(e => statusMap[e.playerId] = { label: 'In 6:00', cls: 'badge-green' });
+    subs.forEach(e => statusMap[e.playerId] = { label: 'Sub', cls: 'badge-amber' });
+
+    const list = roster.filter(p => p.name.toLowerCase().includes(q));
+    document.getElementById('rosterList').innerHTML = list.map(p => {
+      const st = statusMap[p.id];
+      return `<div class="roster-row">
+        <div>
+          <div style="font-weight:700;font-size:0.9rem;">${p.name}</div>
+          <div class="roster-phone">${isAdmin ? p.phone : maskPhone(p.phone)}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+          <span class="badge ${st ? st.cls : 'badge-gray'}">${st ? st.label : 'Available'}</span>
+          <button class="btn btn-sm admin-only" onclick="signUpPlayer('${p.id}', '430')">4:30</button>
+          <button class="btn btn-sm admin-only" onclick="signUpPlayer('${p.id}', '600')">6:00</button>
+          <button class="btn btn-sm admin-only" onclick="signUpPlayer('${p.id}', 'EITHER')">Either</button>
+          ${!p.isOrganizer ? `<button class="btn btn-sm btn-danger admin-only" onclick="deletePlayer('${p.id}')">×</button>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // Group Push Logic
+  function selectPreset(preset) {
+    activePreset = preset;
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === preset));
+    document.getElementById('customLinkWrap').style.display = preset === 'ROLLCALL' || preset === 'SUN' ? 'block' : 'none';
+    updatePushPreview();
+  }
+  function getRecipients() {
+    const { c430, c600 } = getPartitioned();
+    if (activePreset === 'WED830') {
+      const inIds = new Set([...c430, ...c600].map(e => e.playerId));
+      return roster.filter(p => !p.isOrganizer && inIds.has(p.id) && p.phone);
+    }
+    return roster.filter(p => !p.isOrganizer && p.phone);
+  }
+  function updatePushPreview() {
+    const { c430, c600, subs } = getPartitioned();
+    const link = (document.getElementById('liveAppUrl').value || APP_URL).trim();
+    const dateStr = formatThuLabel(currentIso);
+    const fmt = arr => arr.length ? arr.map(e => getPlayer(e.playerId).name).join(', ') : 'Open';
+    const subStr = subs.length ? subs.map((s, i) => `#${i + 1} ${getPlayer(s.playerId).name}`).join(', ') : 'None';
+
+    const recips = getRecipients();
+    document.getElementById('recipSummary').textContent =
+      `Recipients: ${recips.length} Teammate${recips.length === 1 ? '' : 's'} (${activePreset === 'WED830' ? '"IN" Players Only' : 'All Players'})`;
+
+    const box = document.getElementById('pushBody');
+    if (activePreset === 'GENERAL') {
+      if (!box.value || box.value.includes('Old Mans Doubles')) {
+        box.value = `🎾 Hey guys — quick note about Old Mans Doubles:\n\n`;
+      }
+      return;
+    }
+    if (activePreset === 'SUN') {
+      box.value = `🎾 Sunday Callout — ${dateStr}\nSign yourself up live here (4:30, 6:00, or Either):\n${link}\n\nSub required to drop out once confirmed on a court!`;
+    } else if (activePreset === 'WED830') {
+      box.value = `⏰ 8:30 AM Booking Alert (${dateStr})\nConfirmed "IN" players — courts open at 9:00 AM! Reply here once booked with your court #.\n• 4:30 PM: ${fmt(c430)}\n• 6:00 PM: ${fmt(c600)}`;
+    } else if (activePreset === 'WED1000') {
+      box.value = `✅ Final Lineup — ${dateStr}\n• 4:30 PM (${c430.length}/4): ${fmt(c430)}\n• 6:00 PM (${c600.length}/4): ${fmt(c600)}\n• Sub Queue: ${subStr}\nLive board: ${link}`;
+    } else {
+      box.value = `🎾 Old Mans Doubles — ${dateStr}\n• 4:30 PM Court (${c430.length}/4): ${fmt(c430)}\n• 6:00 PM Court (${c600.length}/4): ${fmt(c600)}\n• Sub Queue: ${subStr}\n\nSign up or check live status:\n${link}`;
+    }
+  }
+  function sendSms() {
+    const phones = getRecipients().map(p => p.phone).join(',');
+    const body = encodeURIComponent(document.getElementById('pushBody').value);
+    window.location.href = `sms:${phones}?body=${body}`;
+  }
+  function sendWhatsApp() {
+    const body = encodeURIComponent(document.getElementById('pushBody').value);
+    window.open(`https://api.whatsapp.com/send?text=${body}`, '_blank');
+  }
+  async function copyPushText() {
+    try {
+      await navigator.clipboard.writeText(document.getElementById('pushBody').value);
+      showToast('Copied! Paste into your group text thread.');
+    } catch (e) {
+      showToast('Copy failed — select text manually.');
+    }
+  }
+
+  // Boot
+  document.getElementById('calSun').href = makeCalLink('Old Mans Doubles: Sun 6 PM Callout', 'Send weekly callout', 'SU', '1800');
+  document.getElementById('calWed830').href = makeCalLink('Old Mans Doubles: Wed 8:30 AM Booking Alert', 'Send booking reminder to IN players', 'WE', '0830');
+  document.getElementById('calWed900').href = makeCalLink('Old Mans Doubles: Wed 9:00 AM Reserve Courts', 'Book Thursday courts', 'WE', '0900');
+  document.getElementById('calWed1000').href = makeCalLink('Old Mans Doubles: Wed 10:00 AM Final Lineup', 'Publish final Thursday lineup', 'WE', '1000');
+
+  initAdminVisibility();
+  (async () => {
+    await loadRosterFromFirebase();
+    await loadWeekFromFirebase(currentIso);
+  })();
+</script>
 </body>
 </html>
