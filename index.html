@@ -598,10 +598,9 @@
   let roster = [...DEFAULT_ROSTER];
   let currentIso = getUpcomingThursdayIso();
   let weekData = buildEmptyWeek();
-  let history = [];
   let isAdmin = false;
   let activePreset = 'ROLLCALL';
-  let eventSource = null;
+  let pollTimer = null;
   let tapCount = 0, tapTimer = null;
 
   function getUpcomingThursdayIso() {
@@ -651,19 +650,14 @@
     document.getElementById('syncDot').className = ok ? 'sync-dot' : 'sync-dot offline';
     document.getElementById('syncLabel').textContent = label;
   }
-  function maskPhone(phone) {
-    const digits = (phone || '').replace(/\D/g, '');
-    if (digits.length < 3) return '•••-••••';
-    return `(${digits.slice(0, 3)}) •••-••••`;
-  }
   function getPlayer(id) {
     return roster.find(p => p.id === id) || { id, name: 'Unknown', phone: '' };
   }
 
-  // Firebase REST + Live Stream
+  // Firebase REST + Polling Sync (Reliable on Desktop & Mobile)
   async function loadRosterFromFirebase() {
     try {
-      const res = await fetch(`${DB_URL}/roster.json`);
+      const res = await fetch(`${DB_URL}/roster.json`, { cache: 'no-store' });
       const data = await res.json();
       if (Array.isArray(data) && data.length > 0) {
         roster = data;
@@ -694,7 +688,7 @@
   }
   async function loadWeekFromFirebase(iso) {
     try {
-      const res = await fetch(`${DB_URL}/weeks/${iso}.json`);
+      const res = await fetch(`${DB_URL}/weeks/${iso}.json`, { cache: 'no-store' });
       const data = await res.json();
       weekData = normalizeWeek(data);
       setSyncState(true, 'Live');
@@ -718,19 +712,19 @@
     }
   }
   function subscribeToWeek(iso) {
-    if (eventSource) { eventSource.close(); eventSource = null; }
-    try {
-      eventSource = new EventSource(`${DB_URL}/weeks/${iso}.json`);
-      eventSource.addEventListener('put', (e) => {
-        const payload = JSON.parse(e.data);
-        if (payload && payload.path === '/') {
-          weekData = normalizeWeek(payload.data);
-          renderAll();
-        }
-      });
-      eventSource.onopen = () => setSyncState(true, 'Live');
-      eventSource.onerror = () => setSyncState(false, 'Reconnecting…');
-    } catch (err) {}
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    pollTimer = setInterval(async () => {
+      try {
+        const res = await fetch(`${DB_URL}/weeks/${iso}.json`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Network');
+        const data = await res.json();
+        weekData = normalizeWeek(data);
+        setSyncState(true, 'Live');
+        renderAll();
+      } catch (e) {
+        setSyncState(false, 'Offline');
+      }
+    }, 10000);
   }
 
   // Admin Access
@@ -936,10 +930,8 @@
     currentIso = toIso(dt);
     loadWeekFromFirebase(currentIso);
   }
-  function makeCalLink(title, details, rruleDay, startHHMM) {
-    const dt = new Date();
-    const t = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details)}&recur=${encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY=' + rruleDay)}`;
-    return t;
+  function makeCalLink(title, details, rruleDay) {
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details)}&recur=${encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY=' + rruleDay)}`;
   }
 
   // Rendering
@@ -1079,7 +1071,7 @@
       return `<div class="roster-row">
         <div>
           <div style="font-weight:700;font-size:0.9rem;">${p.name}</div>
-          <div class="roster-phone">${isAdmin ? p.phone : maskPhone(p.phone)}</div>
+          ${isAdmin ? `<div class="roster-phone">${p.phone}</div>` : ''}
         </div>
         <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
           <span class="badge ${st ? st.cls : 'badge-gray'}">${st ? st.label : 'Available'}</span>
@@ -1154,10 +1146,10 @@
   }
 
   // Boot
-  document.getElementById('calSun').href = makeCalLink('Old Mans Doubles: Sun 6 PM Callout', 'Send weekly callout', 'SU', '1800');
-  document.getElementById('calWed830').href = makeCalLink('Old Mans Doubles: Wed 8:30 AM Booking Alert', 'Send booking reminder to IN players', 'WE', '0830');
-  document.getElementById('calWed900').href = makeCalLink('Old Mans Doubles: Wed 9:00 AM Reserve Courts', 'Book Thursday courts', 'WE', '0900');
-  document.getElementById('calWed1000').href = makeCalLink('Old Mans Doubles: Wed 10:00 AM Final Lineup', 'Publish final Thursday lineup', 'WE', '1000');
+  document.getElementById('calSun').href = makeCalLink('Old Mans Doubles: Sun 6 PM Callout', 'Send weekly callout', 'SU');
+  document.getElementById('calWed830').href = makeCalLink('Old Mans Doubles: Wed 8:30 AM Booking Alert', 'Send booking reminder to IN players', 'WE');
+  document.getElementById('calWed900').href = makeCalLink('Old Mans Doubles: Wed 9:00 AM Reserve Courts', 'Book Thursday courts', 'WE');
+  document.getElementById('calWed1000').href = makeCalLink('Old Mans Doubles: Wed 10:00 AM Final Lineup', 'Publish final Thursday lineup', 'WE');
 
   initAdminVisibility();
   (async () => {
