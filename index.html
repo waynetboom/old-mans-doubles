@@ -146,6 +146,7 @@
     .btn-teal { background: var(--teal); color: #fff; border-color: var(--teal); }
     .btn-teal:hover { opacity: 0.92; }
     .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+    .btn-amber { background: var(--amber-bg); color: var(--amber); border-color: #fde68a; }
     .btn-danger { background: var(--red-bg); color: var(--red); border-color: #fecaca; }
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
     .date-pill {
@@ -155,6 +156,39 @@
       padding: 6px 14px;
       border-radius: 9px;
       font-size: 0.95rem;
+    }
+
+    .event-banner {
+      background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+      border-top: 1px solid #fde68a;
+      border-bottom: 1px solid #fde68a;
+      color: #92400e;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .event-editor {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 14px 16px;
+      display: none;
+    }
+    .event-editor.open { display: block; }
+    .editor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .editor-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
     }
 
     .reminders-bar {
@@ -190,7 +224,7 @@
       gap: 10px;
       margin-top: 8px;
     }
-    select, input[type="text"], textarea {
+    select, input[type="text"], input[type="date"], textarea {
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 8px 11px;
@@ -402,7 +436,7 @@
       <div class="brand-icon">🎾</div>
       <div>
         <h1>Old Mans Doubles Young Bucks Allowed</h1>
-        <p>Thursday Night Doubles • 4:30 PM &amp; 6:00 PM</p>
+        <p id="headerSubtitle">Thursday Night Doubles • 4:30 PM &amp; 6:00 PM</p>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -414,18 +448,53 @@
 
 <div class="container">
 
-  <!-- Week Selector & Calendar Reminders -->
+  <!-- Week Selector, Special Event Editor & Calendar Reminders -->
   <div class="card">
     <div class="week-bar">
       <div class="week-nav">
         <button class="btn" onclick="shiftWeek(-7)">← Prev Thu</button>
         <span class="date-pill" id="weekLabel">Thu, Dec 24, 2026</span>
         <button class="btn" onclick="shiftWeek(7)">Next Thu →</button>
+        <input type="date" id="jumpDatePicker" title="Jump to any date (e.g., Sunday or holiday)" style="padding:5px 8px;font-size:0.82rem;" onchange="jumpToDate(this.value)" />
       </div>
       <div class="week-nav">
-        <button class="btn btn-teal admin-only" onclick="mixFoursomes()">🎲 Mix Foursomes (Keep Time Prefs)</button>
+        <button class="btn btn-amber admin-only" onclick="toggleEventEditor()">⚙ Customize Week</button>
+        <button class="btn btn-teal admin-only" onclick="mixFoursomes()">🎲 Mix Foursomes</button>
       </div>
     </div>
+
+    <!-- Public Special Event Banner (shown only when eventNote is set for this date) -->
+    <div class="event-banner" id="eventBanner"></div>
+
+    <!-- Organizer-only Per-Week Special Event Editor -->
+    <div class="event-editor" id="eventEditor">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <strong style="font-size:0.88rem;color:var(--navy);">⚙ Customize This Date (<span id="editorDateLabel"></span>)</strong>
+        <button class="btn btn-sm" onclick="resetWeekToDefault()">Reset to Normal Thu (4:30 / 6:00)</button>
+      </div>
+      <div class="editor-grid">
+        <label>
+          Special Event Note / Banner
+          <input type="text" id="edEventNote" placeholder="e.g., Christmas Eve — Book your own court!" />
+        </label>
+        <label>
+          Session 1 Time Label
+          <input type="text" id="edSlot1Label" placeholder="4:30 PM" />
+        </label>
+        <label>
+          Session 2 Time Label
+          <input type="text" id="edSlot2Label" placeholder="6:00 PM" />
+        </label>
+        <label style="flex-direction:row;align-items:center;gap:8px;padding-top:18px;">
+          <input type="checkbox" id="edSlot2Enabled" checked /> Show Session 2
+        </label>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;">
+        <button class="btn btn-primary btn-sm" onclick="saveEventSettings()">Save Date Settings</button>
+        <button class="btn btn-sm" onclick="toggleEventEditor()">Close</button>
+      </div>
+    </div>
+
     <div class="reminders-bar">
       <strong>⏰ Weekly EST Reminders:</strong>
       <a class="rem-chip" target="_blank" rel="noopener" id="calSun">+ Sun 6:00 PM Callout</a>
@@ -444,9 +513,9 @@
       </div>
       <div class="self-row">
         <select id="selfPlayerSelect" onchange="saveSelectedPlayer()"></select>
-        <button class="btn btn-primary" onclick="selfSignUp('430')">+ I'm In (4:30)</button>
-        <button class="btn btn-teal" onclick="selfSignUp('600')">+ I'm In (6:00)</button>
-        <button class="btn" onclick="selfSignUp('EITHER')">+ Either Time</button>
+        <button class="btn btn-primary" id="btnSelfSlot1" onclick="selfSignUp('430')">+ I'm In (4:30 PM)</button>
+        <button class="btn btn-teal" id="btnSelfSlot2" onclick="selfSignUp('600')">+ I'm In (6:00 PM)</button>
+        <button class="btn" id="btnSelfEither" onclick="selfSignUp('EITHER')">+ Either Time</button>
         <button class="btn btn-danger" id="selfDropBtn" style="display:none;" onclick="selfDropOrSubOut()">Sub Out / Drop</button>
       </div>
       <div id="selfStatusLine" style="margin-top:8px;font-size:0.82rem;color:var(--navy);font-weight:600;"></div>
@@ -459,11 +528,11 @@
     <!-- Left: Courts & Sub Queue -->
     <div style="display:flex;flex-direction:column;gap:16px;">
 
-      <!-- 4:30 PM -->
+      <!-- Session 1 (default 4:30 PM) -->
       <div class="card">
         <div class="session-header">
           <div>
-            <h2>4:30 PM Doubles Session</h2>
+            <h2 id="hdrSlot1">4:30 PM Doubles Session</h2>
             <small id="sub430Text">1 Court • 0 / 4 players</small>
           </div>
           <div style="display:flex;gap:6px;">
@@ -474,11 +543,11 @@
         <div class="card-body" id="courts430Container"></div>
       </div>
 
-      <!-- 6:00 PM -->
-      <div class="card">
+      <!-- Session 2 (default 6:00 PM) -->
+      <div class="card" id="session2Card">
         <div class="session-header">
           <div>
-            <h2>6:00 PM Doubles Session</h2>
+            <h2 id="hdrSlot2">6:00 PM Doubles Session</h2>
             <small id="sub600Text">1 Court • 0 / 4 players</small>
           </div>
           <div style="display:flex;gap:6px;">
@@ -495,7 +564,7 @@
           <strong>📋 Sub / Alternates Queue</strong>
           <span class="badge badge-amber" id="subCountBadge">0 Subs Waiting</span>
         </div>
-        <div class="expand-note" id="expandNote">4 more players are needed to open a 2nd 6:00 PM court.</div>
+        <div class="expand-note" id="expandNote">4 more players are needed to open a 2nd court.</div>
         <div class="card-body" id="subQueueContainer"></div>
       </div>
 
@@ -555,7 +624,7 @@
     <div class="card">
       <div class="card-body">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-          <strong id="rosterTitle">🎾 Team Roster (19 Players)</strong>
+          <strong id="rosterTitle">🎾 Team Roster</strong>
           <button class="btn btn-sm admin-only" onclick="promptAddPlayer()">+ Add Player</button>
         </div>
         <input type="text" id="rosterSearch" placeholder="Search player by name…" style="width:100%;" oninput="renderRoster()" />
@@ -573,29 +642,7 @@
   const ADMIN_PIN = '3055';
   const APP_URL = 'https://waynetboom.github.io/old-mans-doubles/';
 
-  const DEFAULT_ROSTER = [
-    { id: 'p_wayne', name: 'Wayne Thompson', phone: '9198893055', isOrganizer: true },
-    { id: 'p_bruce', name: 'Bruce Moore', phone: '9196757780' },
-    { id: 'p_cecil', name: 'Cecil Martin', phone: '9192197074' },
-    { id: 'p_claude', name: 'Claude Ruffieux', phone: '9196063421' },
-    { id: 'p_craig', name: 'Craig Cardella', phone: '9842342670' },
-    { id: 'p_dat', name: 'Dat Pham', phone: '5126539246' },
-    { id: 'p_daveb', name: 'Dave Brunner', phone: '9192801941' },
-    { id: 'p_davids', name: 'David Stanton', phone: '9193493681' },
-    { id: 'p_glenn', name: 'Glenn', phone: '9194131993' },
-    { id: 'p_joe', name: 'Joe', phone: '9193452580' },
-    { id: 'p_ken', name: 'Ken', phone: '9198014678' },
-    { id: 'p_krasimir', name: 'Krasimir Kutlev', phone: '9195224813' },
-    { id: 'p_mark', name: 'Mark Townley', phone: '9196023308' },
-    { id: 'p_mike', name: 'Mike', phone: '9192440587' },
-    { id: 'p_pat', name: 'Pat', phone: '9194127670' },
-    { id: 'p_paul', name: 'Paul', phone: '9193687718' },
-    { id: 'p_steve', name: 'Steve Duvall', phone: '9194180268' },
-    { id: 'p_tom', name: 'Tom Tuning', phone: '9196215578' },
-    { id: 'p_tony', name: 'Tony', phone: '9193490011' }
-  ];
-
-  let roster = [...DEFAULT_ROSTER];
+  let roster = [];
   let currentIso = getUpcomingThursdayIso();
   let weekData = buildEmptyWeek();
   let isAdmin = false;
@@ -615,7 +662,7 @@
     const day = String(d.getDate()).padStart(2, '0');
     return `${y}-${m}-${day}`;
   }
-  function formatThuLabel(iso) {
+  function formatDateLabel(iso) {
     const [y, m, d] = iso.split('-').map(Number);
     const dt = new Date(y, m - 1, d);
     return dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
@@ -626,7 +673,11 @@
       courts600Count: 1,
       courts430Meta: [{ booked: false, courtNum: '', bookedBy: 'Wayne' }],
       courts600Meta: [{ booked: false, courtNum: '', bookedBy: '' }],
-      entries: []
+      entries: [],
+      slot1Label: '4:30 PM',
+      slot2Label: '6:00 PM',
+      slot2Enabled: true,
+      eventNote: ''
     };
   }
   function normalizeWeek(w) {
@@ -634,6 +685,10 @@
     out.entries = Array.isArray(out.entries) ? out.entries : [];
     out.courts430Meta = Array.isArray(out.courts430Meta) ? out.courts430Meta : [{ booked: false, courtNum: '', bookedBy: 'Wayne' }];
     out.courts600Meta = Array.isArray(out.courts600Meta) ? out.courts600Meta : [{ booked: false, courtNum: '', bookedBy: '' }];
+    out.slot1Label = (out.slot1Label || '4:30 PM').trim();
+    out.slot2Label = (out.slot2Label || '6:00 PM').trim();
+    out.slot2Enabled = out.slot2Enabled !== false;
+    out.eventNote = out.eventNote || '';
     while (out.courts430Meta.length < out.courts430Count) out.courts430Meta.push({ booked: false, courtNum: '', bookedBy: '' });
     while (out.courts600Meta.length < out.courts600Count) out.courts600Meta.push({ booked: false, courtNum: '', bookedBy: '' });
     return out;
@@ -653,22 +708,18 @@
   function getPlayer(id) {
     return roster.find(p => p.id === id) || { id, name: 'Unknown', phone: '' };
   }
+  function prefLabel(pref) {
+    if (pref === '430') return weekData.slot1Label;
+    if (pref === '600') return weekData.slot2Label;
+    return 'Either Time';
+  }
 
-  // Firebase REST + Polling Sync (Reliable on Desktop & Mobile)
+  // Firebase REST + Polling Sync
   async function loadRosterFromFirebase() {
     try {
       const res = await fetch(`${DB_URL}/roster.json`, { cache: 'no-store' });
       const data = await res.json();
-      if (Array.isArray(data) && data.length > 0) {
-        roster = data;
-      } else {
-        await fetch(`${DB_URL}/roster.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(DEFAULT_ROSTER)
-        });
-        roster = [...DEFAULT_ROSTER];
-      }
+      roster = Array.isArray(data) ? data : [];
       setSyncState(true, 'Live');
     } catch (e) {
       setSyncState(false, 'Offline');
@@ -696,6 +747,7 @@
       setSyncState(false, 'Offline');
       weekData = buildEmptyWeek();
     }
+    syncEditorFields();
     renderAll();
     subscribeToWeek(iso);
   }
@@ -727,6 +779,40 @@
     }, 10000);
   }
 
+  // Special Event Editor Controls
+  function toggleEventEditor() {
+    const ed = document.getElementById('eventEditor');
+    ed.classList.toggle('open');
+    if (ed.classList.contains('open')) syncEditorFields();
+  }
+  function syncEditorFields() {
+    document.getElementById('editorDateLabel').textContent = formatDateLabel(currentIso);
+    document.getElementById('edEventNote').value = weekData.eventNote || '';
+    document.getElementById('edSlot1Label').value = weekData.slot1Label || '4:30 PM';
+    document.getElementById('edSlot2Label').value = weekData.slot2Label || '6:00 PM';
+    document.getElementById('edSlot2Enabled').checked = weekData.slot2Enabled !== false;
+  }
+  async function saveEventSettings() {
+    weekData.eventNote = document.getElementById('edEventNote').value.trim();
+    weekData.slot1Label = document.getElementById('edSlot1Label').value.trim() || '4:30 PM';
+    weekData.slot2Label = document.getElementById('edSlot2Label').value.trim() || '6:00 PM';
+    weekData.slot2Enabled = document.getElementById('edSlot2Enabled').checked;
+    await saveWeekToFirebase();
+    showToast('Date settings saved!');
+    document.getElementById('eventEditor').classList.remove('open');
+    renderAll();
+  }
+  async function resetWeekToDefault() {
+    weekData.eventNote = '';
+    weekData.slot1Label = '4:30 PM';
+    weekData.slot2Label = '6:00 PM';
+    weekData.slot2Enabled = true;
+    await saveWeekToFirebase();
+    syncEditorFields();
+    showToast('Reset to standard 4:30 PM / 6:00 PM.');
+    renderAll();
+  }
+
   // Admin Access
   function initAdminVisibility() {
     const params = new URLSearchParams(window.location.search);
@@ -748,6 +834,7 @@
     if (isAdmin) {
       isAdmin = false;
       document.body.classList.remove('is-admin');
+      document.getElementById('eventEditor').classList.remove('open');
       document.getElementById('unlockBtn').textContent = 'Unlock Organizer';
       renderAll();
       return;
@@ -768,10 +855,15 @@
   function getPartitioned() {
     const sorted = [...weekData.entries].sort((a, b) => (a.order || 0) - (b.order || 0));
     const cap430 = weekData.courts430Count * 4;
-    const cap600 = weekData.courts600Count * 4;
+    const cap600 = weekData.slot2Enabled ? weekData.courts600Count * 4 : 0;
     const c430 = [], c600 = [], subs = [];
 
     for (const e of sorted) {
+      if (!weekData.slot2Enabled && e.slot === '600') {
+        if (c430.length < cap430) { e.slot = '430'; c430.push(e); }
+        else { e.slot = 'SUB'; subs.push(e); }
+        continue;
+      }
       if (e.slot === '430' && c430.length < cap430) c430.push(e);
       else if (e.slot === '600' && c600.length < cap600) c600.push(e);
       else if (e.slot === 'SUB') subs.push(e);
@@ -797,11 +889,11 @@
     const existing = weekData.entries.find(e => e.playerId === playerId);
     if (existing) {
       existing.pref = pref;
-      showToast(`${getPlayer(playerId).name} updated to ${pref === 'EITHER' ? 'Either Time' : pref === '430' ? '4:30 PM' : '6:00 PM'}`);
+      showToast(`${getPlayer(playerId).name} updated to ${prefLabel(pref)}`);
     } else {
       const { c430, c600 } = getPartitioned();
       const cap430 = weekData.courts430Count * 4;
-      const cap600 = weekData.courts600Count * 4;
+      const cap600 = weekData.slot2Enabled ? weekData.courts600Count * 4 : 0;
       let slot = 'SUB';
       if (pref === '430' && c430.length < cap430) slot = '430';
       else if (pref === '600' && c600.length < cap600) slot = '600';
@@ -810,7 +902,7 @@
         else if (c600.length < cap600) slot = '600';
       }
       weekData.entries.push({ id: `e_${Date.now()}_${Math.floor(Math.random()*999)}`, playerId, pref, slot, order: nextOrder() });
-      showToast(slot === 'SUB' ? `${getPlayer(playerId).name} added to Sub Queue` : `${getPlayer(playerId).name} confirmed for ${slot === '430' ? '4:30 PM' : '6:00 PM'}!`);
+      showToast(slot === 'SUB' ? `${getPlayer(playerId).name} added to Sub Queue` : `${getPlayer(playerId).name} confirmed for ${prefLabel(slot)}!`);
     }
     await saveWeekToFirebase();
     renderAll();
@@ -825,7 +917,7 @@
       const match = getEligibleSub(entry.slot, subs);
       const override = forceAdmin && document.getElementById('overrideToggle').checked;
       if (!match && !override) {
-        alert(`Sub required to drop out! No eligible sub is waiting for ${entry.slot === '430' ? '4:30 PM' : '6:00 PM'}.`);
+        alert(`Sub required to drop out! No eligible sub is waiting for ${prefLabel(entry.slot)}.`);
         return;
       }
       const vacatedSlot = entry.slot;
@@ -887,6 +979,14 @@
   async function mixFoursomes() {
     const { c430, c600 } = getPartitioned();
     const confirmed = [...c430, ...c600];
+    if (!weekData.slot2Enabled) {
+      const mixed = shuffleArray(confirmed);
+      mixed.forEach((e, idx) => { e.slot = '430'; e.order = idx + 1; });
+      await saveWeekToFirebase();
+      showToast('Foursomes mixed!');
+      renderAll();
+      return;
+    }
     const cap430 = weekData.courts430Count * 4;
     const locked430 = confirmed.filter(e => e.pref === '430');
     const locked600 = confirmed.filter(e => e.pref === '600');
@@ -922,12 +1022,17 @@
     renderAll();
   }
 
-  // Week Navigation & Calendar Links
+  // Week Navigation & Custom Date Jump
   function shiftWeek(days) {
     const [y, m, d] = currentIso.split('-').map(Number);
     const dt = new Date(y, m - 1, d);
     dt.setDate(dt.getDate() + days);
     currentIso = toIso(dt);
+    loadWeekFromFirebase(currentIso);
+  }
+  function jumpToDate(iso) {
+    if (!iso) return;
+    currentIso = iso;
     loadWeekFromFirebase(currentIso);
   }
   function makeCalLink(title, details, rruleDay) {
@@ -936,10 +1041,34 @@
 
   // Rendering
   function renderAll() {
-    document.getElementById('weekLabel').textContent = formatThuLabel(currentIso);
+    document.getElementById('weekLabel').textContent = formatDateLabel(currentIso);
+    document.getElementById('jumpDatePicker').value = currentIso;
+
+    const banner = document.getElementById('eventBanner');
+    if (weekData.eventNote) {
+      banner.textContent = weekData.eventNote;
+      banner.style.display = 'block';
+    } else {
+      banner.style.display = 'none';
+    }
+
+    document.getElementById('headerSubtitle').textContent = weekData.slot2Enabled
+      ? `${weekData.slot1Label} & ${weekData.slot2Label}`
+      : `Special Session • ${weekData.slot1Label}`;
+    document.getElementById('hdrSlot1').textContent = `${weekData.slot1Label} Doubles Session`;
+    document.getElementById('hdrSlot2').textContent = `${weekData.slot2Label} Doubles Session`;
+    document.getElementById('session2Card').style.display = weekData.slot2Enabled ? 'block' : 'none';
+
+    document.getElementById('btnSelfSlot1').textContent = `+ I'm In (${weekData.slot1Label})`;
+    document.getElementById('btnSelfSlot2').textContent = `+ I'm In (${weekData.slot2Label})`;
+    document.getElementById('btnSelfSlot2').style.display = weekData.slot2Enabled ? 'inline-block' : 'none';
+    document.getElementById('btnSelfEither').style.display = weekData.slot2Enabled ? 'inline-block' : 'none';
+
     const { c430, c600, subs } = getPartitioned();
     renderSession('430', c430, subs, 'courts430Container', 'sub430Text');
-    renderSession('600', c600, subs, 'courts600Container', 'sub600Text');
+    if (weekData.slot2Enabled) {
+      renderSession('600', c600, subs, 'courts600Container', 'sub600Text');
+    }
     renderSubs(subs);
     renderSelfService();
     renderRoster();
@@ -956,26 +1085,27 @@
     const line = document.getElementById('selfStatusLine');
     if (!sel.value) {
       btn.style.display = 'none';
-      line.textContent = 'Pick your name above to sign up or check your status for ' + formatThuLabel(currentIso) + '.';
+      line.textContent = 'Pick your name above to sign up or check your status for ' + formatDateLabel(currentIso) + '.';
       return;
     }
     const entry = weekData.entries.find(e => e.playerId === sel.value);
     if (!entry) {
       btn.style.display = 'none';
-      line.textContent = `${getPlayer(sel.value).name}: Not signed up yet for ${formatThuLabel(currentIso)}.`;
+      line.textContent = `${getPlayer(sel.value).name}: Not signed up yet for ${formatDateLabel(currentIso)}.`;
     } else if (entry.slot === 'SUB') {
       btn.style.display = 'inline-block';
       btn.textContent = 'Leave Sub Queue';
-      line.textContent = `${getPlayer(sel.value).name}: Currently in the Sub Queue (${entry.pref === 'EITHER' ? 'Either Time' : entry.pref === '430' ? '4:30 PM' : '6:00 PM'}).`;
+      line.textContent = `${getPlayer(sel.value).name}: Currently in the Sub Queue (${prefLabel(entry.pref)}).`;
     } else {
       btn.style.display = 'inline-block';
       btn.textContent = 'Sub Out / Drop';
-      line.textContent = `${getPlayer(sel.value).name}: Confirmed IN for ${entry.slot === '430' ? '4:30 PM' : '6:00 PM'}!`;
+      line.textContent = `${getPlayer(sel.value).name}: Confirmed IN for ${prefLabel(entry.slot)}!`;
     }
   }
   function renderSession(slot, list, subs, containerId, subTextId) {
     const count = slot === '430' ? weekData.courts430Count : weekData.courts600Count;
     const metaArr = slot === '430' ? weekData.courts430Meta : weekData.courts600Meta;
+    const label = slot === '430' ? weekData.slot1Label : weekData.slot2Label;
     document.getElementById(subTextId).textContent = `${count} Court${count > 1 ? 's' : ''} • ${list.length} / ${count * 4} players`;
 
     const el = document.getElementById(containerId);
@@ -984,7 +1114,7 @@
       const slice = list.slice(c * 4, c * 4 + 4);
       const meta = metaArr[c] || { booked: false, courtNum: '', bookedBy: '' };
       const eligible = getEligibleSub(slot, subs);
-      const title = slot === '430' ? (count > 1 ? `4:30 PM Court ${c + 1}` : '4:30 PM Court') : (count > 1 ? `6:00 PM Court ${c + 1}` : '6:00 PM Court');
+      const title = count > 1 ? `${label} Court ${c + 1}` : `${label} Court`;
 
       html += `<div class="court-box">
         <div class="court-top">
@@ -1014,7 +1144,7 @@
                 <div class="player-name">${p.name}</div>
                 <div class="player-tags">
                   ${p.isOrganizer ? `<span class="badge badge-green">Organizer</span>` : ''}
-                  <span class="badge badge-blue">${e.pref === 'EITHER' ? 'Either Time' : e.pref === '430' ? '4:30 Only' : '6:00 Only'}</span>
+                  <span class="badge badge-blue">${weekData.slot2Enabled ? prefLabel(e.pref) : weekData.slot1Label}</span>
                 </div>
               </div>
             </div>
@@ -1035,10 +1165,11 @@
   }
   function renderSubs(subs) {
     document.getElementById('subCountBadge').textContent = `${subs.length} Sub${subs.length === 1 ? '' : 's'} Waiting`;
-    const needed = 4 - (subs.filter(s => s.pref === '600' || s.pref === 'EITHER').length % 4);
+    const needed = 4 - (subs.length % 4);
+    const targetLabel = weekData.slot2Enabled ? weekData.slot2Label : weekData.slot1Label;
     document.getElementById('expandNote').textContent =
-      subs.length === 0 ? '4 more players are needed to open a 2nd 6:00 PM court.' :
-      `${needed === 4 ? 0 : needed} more player${needed === 1 ? '' : 's'} needed to open a 2nd 6:00 PM court.`;
+      subs.length === 0 ? `4 more players are needed to open an extra ${targetLabel} court.` :
+      `${needed === 4 ? 0 : needed} more player${needed === 1 ? '' : 's'} needed to open an extra ${targetLabel} court.`;
 
     const el = document.getElementById('subQueueContainer');
     if (subs.length === 0) {
@@ -1050,7 +1181,7 @@
       return `<div class="slot-row">
         <div class="slot-left">
           <strong>Sub #${idx + 1}: ${p.name}</strong>
-          <span class="badge badge-gray">${s.pref === 'EITHER' ? 'Either Time' : s.pref === '430' ? '4:30 Only' : '6:00 Only'}</span>
+          <span class="badge badge-gray">${weekData.slot2Enabled ? prefLabel(s.pref) : weekData.slot1Label}</span>
         </div>
         <button class="btn btn-sm btn-danger admin-only" onclick="dropOrSubOut('${p.id}', true)">Remove</button>
       </div>`;
@@ -1061,8 +1192,8 @@
     const q = (document.getElementById('rosterSearch').value || '').toLowerCase();
     const { c430, c600, subs } = getPartitioned();
     const statusMap = {};
-    c430.forEach(e => statusMap[e.playerId] = { label: 'In 4:30', cls: 'badge-blue' });
-    c600.forEach(e => statusMap[e.playerId] = { label: 'In 6:00', cls: 'badge-green' });
+    c430.forEach(e => statusMap[e.playerId] = { label: `In ${weekData.slot1Label}`, cls: 'badge-blue' });
+    c600.forEach(e => statusMap[e.playerId] = { label: `In ${weekData.slot2Label}`, cls: 'badge-green' });
     subs.forEach(e => statusMap[e.playerId] = { label: 'Sub', cls: 'badge-amber' });
 
     const list = roster.filter(p => p.name.toLowerCase().includes(q));
@@ -1075,9 +1206,9 @@
         </div>
         <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
           <span class="badge ${st ? st.cls : 'badge-gray'}">${st ? st.label : 'Available'}</span>
-          <button class="btn btn-sm admin-only" onclick="signUpPlayer('${p.id}', '430')">4:30</button>
-          <button class="btn btn-sm admin-only" onclick="signUpPlayer('${p.id}', '600')">6:00</button>
-          <button class="btn btn-sm admin-only" onclick="signUpPlayer('${p.id}', 'EITHER')">Either</button>
+          <button class="btn btn-sm admin-only" onclick="signUpPlayer('${p.id}', '430')">${weekData.slot1Label.replace(' PM','').replace(' AM','')}</button>
+          ${weekData.slot2Enabled ? `<button class="btn btn-sm admin-only" onclick="signUpPlayer('${p.id}', '600')">${weekData.slot2Label.replace(' PM','').replace(' AM','')}</button>
+          <button class="btn btn-sm admin-only" onclick="signUpPlayer('${p.id}', 'EITHER')">Either</button>` : ''}
           ${!p.isOrganizer ? `<button class="btn btn-sm btn-danger admin-only" onclick="deletePlayer('${p.id}')">×</button>` : ''}
         </div>
       </div>`;
@@ -1102,9 +1233,12 @@
   function updatePushPreview() {
     const { c430, c600, subs } = getPartitioned();
     const link = (document.getElementById('liveAppUrl').value || APP_URL).trim();
-    const dateStr = formatThuLabel(currentIso);
+    const dateStr = formatDateLabel(currentIso);
     const fmt = arr => arr.length ? arr.map(e => getPlayer(e.playerId).name).join(', ') : 'Open';
     const subStr = subs.length ? subs.map((s, i) => `#${i + 1} ${getPlayer(s.playerId).name}`).join(', ') : 'None';
+    const noteBlock = weekData.eventNote ? `${weekData.eventNote}\n\n` : '';
+    const timeSummary = weekData.slot2Enabled ? `${weekData.slot1Label}, ${weekData.slot2Label}, or Either` : `${weekData.slot1Label}`;
+    const line2 = weekData.slot2Enabled ? `\n• ${weekData.slot2Label} (${c600.length}/4): ${fmt(c600)}` : '';
 
     const recips = getRecipients();
     document.getElementById('recipSummary').textContent =
@@ -1118,13 +1252,13 @@
       return;
     }
     if (activePreset === 'SUN') {
-      box.value = `🎾 Sunday Callout — ${dateStr}\nSign yourself up live here (4:30, 6:00, or Either):\n${link}\n\nSub required to drop out once confirmed on a court!`;
+      box.value = `🎾 Callout — ${dateStr}\n${noteBlock}Sign yourself up live here (${timeSummary}):\n${link}\n\nSub required to drop out once confirmed on a court!`;
     } else if (activePreset === 'WED830') {
-      box.value = `⏰ 8:30 AM Booking Alert (${dateStr})\nConfirmed "IN" players — courts open at 9:00 AM! Reply here once booked with your court #.\n• 4:30 PM: ${fmt(c430)}\n• 6:00 PM: ${fmt(c600)}`;
+      box.value = `⏰ 8:30 AM Booking Alert (${dateStr})\n${noteBlock}Confirmed "IN" players — courts open at 9:00 AM! Reply here once booked with your court #.\n• ${weekData.slot1Label}: ${fmt(c430)}${line2}`;
     } else if (activePreset === 'WED1000') {
-      box.value = `✅ Final Lineup — ${dateStr}\n• 4:30 PM (${c430.length}/4): ${fmt(c430)}\n• 6:00 PM (${c600.length}/4): ${fmt(c600)}\n• Sub Queue: ${subStr}\nLive board: ${link}`;
+      box.value = `✅ Final Lineup — ${dateStr}\n${noteBlock}• ${weekData.slot1Label} (${c430.length}/4): ${fmt(c430)}${line2}\n• Sub Queue: ${subStr}\nLive board: ${link}`;
     } else {
-      box.value = `🎾 Old Mans Doubles — ${dateStr}\n• 4:30 PM Court (${c430.length}/4): ${fmt(c430)}\n• 6:00 PM Court (${c600.length}/4): ${fmt(c600)}\n• Sub Queue: ${subStr}\n\nSign up or check live status:\n${link}`;
+      box.value = `🎾 Old Mans Doubles — ${dateStr}\n${noteBlock}• ${weekData.slot1Label} Court (${c430.length}/4): ${fmt(c430)}${line2}\n• Sub Queue: ${subStr}\n\nSign up or check live status:\n${link}`;
     }
   }
   function sendSms() {
