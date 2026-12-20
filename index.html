@@ -603,12 +603,12 @@
 
           <div id="customLinkWrap" style="margin-bottom:8px;">
             <label style="font-size:0.78rem;font-weight:700;color:var(--muted);">Live Group App Link:</label>
-            <input type="text" id="liveAppUrl" style="width:100%;margin-top:3px;" value="https://waynetboom.github.io/old-mans-doubles/" oninput="updatePushPreview()" />
+            <input type="text" id="liveAppUrl" style="width:100%;margin-top:3px;" value="https://waynetboom.github.io/old-mans-doubles/" onfocus="isEditingPush=true" onblur="isEditingPush=false" oninput="updatePushPreview()" />
           </div>
 
           <div id="recipSummary" style="background:var(--teal-light);color:var(--teal);padding:7px 10px;border-radius:8px;font-size:0.8rem;font-weight:700;margin-bottom:8px;"></div>
 
-          <textarea id="pushBody" rows="6" style="width:100%;resize:vertical;"></textarea>
+          <textarea id="pushBody" rows="6" style="width:100%;resize:vertical;" onfocus="isEditingPush=true" onblur="isEditingPush=false"></textarea>
 
           <div class="push-actions">
             <button class="btn btn-primary" onclick="sendSms()">💬 Send Group Text</button>
@@ -647,6 +647,7 @@
   let weekData = buildEmptyWeek();
   let isAdmin = false;
   let activePreset = 'ROLLCALL';
+  let isEditingPush = false;
   let pollTimer = null;
   let tapCount = 0, tapTimer = null;
 
@@ -1064,232 +1065,4 @@
     document.getElementById('btnSelfSlot2').style.display = weekData.slot2Enabled ? 'inline-block' : 'none';
     document.getElementById('btnSelfEither').style.display = weekData.slot2Enabled ? 'inline-block' : 'none';
 
-    const { c430, c600, subs } = getPartitioned();
-    renderSession('430', c430, subs, 'courts430Container', 'sub430Text');
-    if (weekData.slot2Enabled) {
-      renderSession('600', c600, subs, 'courts600Container', 'sub600Text');
-    }
-    renderSubs(subs);
-    renderSelfService();
-    renderRoster();
-    if (isAdmin) updatePushPreview();
-  }
-  function renderSelfService() {
-    const sel = document.getElementById('selfPlayerSelect');
-    const saved = localStorage.getItem('omd_self_player') || '';
-    const currentVal = sel.value || saved;
-    sel.innerHTML = `<option value="">-- Select Your Name --</option>` +
-      roster.map(p => `<option value="${p.id}" ${p.id === currentVal ? 'selected' : ''}>${p.name}</option>`).join('');
-
-    const btn = document.getElementById('selfDropBtn');
-    const line = document.getElementById('selfStatusLine');
-    if (!sel.value) {
-      btn.style.display = 'none';
-      line.textContent = 'Pick your name above to sign up or check your status for ' + formatDateLabel(currentIso) + '.';
-      return;
-    }
-    const entry = weekData.entries.find(e => e.playerId === sel.value);
-    if (!entry) {
-      btn.style.display = 'none';
-      line.textContent = `${getPlayer(sel.value).name}: Not signed up yet for ${formatDateLabel(currentIso)}.`;
-    } else if (entry.slot === 'SUB') {
-      btn.style.display = 'inline-block';
-      btn.textContent = 'Leave Sub Queue';
-      line.textContent = `${getPlayer(sel.value).name}: Currently in the Sub Queue (${prefLabel(entry.pref)}).`;
-    } else {
-      btn.style.display = 'inline-block';
-      btn.textContent = 'Sub Out / Drop';
-      line.textContent = `${getPlayer(sel.value).name}: Confirmed IN for ${prefLabel(entry.slot)}!`;
-    }
-  }
-  function renderSession(slot, list, subs, containerId, subTextId) {
-    const count = slot === '430' ? weekData.courts430Count : weekData.courts600Count;
-    const metaArr = slot === '430' ? weekData.courts430Meta : weekData.courts600Meta;
-    const label = slot === '430' ? weekData.slot1Label : weekData.slot2Label;
-    document.getElementById(subTextId).textContent = `${count} Court${count > 1 ? 's' : ''} • ${list.length} / ${count * 4} players`;
-
-    const el = document.getElementById(containerId);
-    let html = '';
-    for (let c = 0; c < count; c++) {
-      const slice = list.slice(c * 4, c * 4 + 4);
-      const meta = metaArr[c] || { booked: false, courtNum: '', bookedBy: '' };
-      const eligible = getEligibleSub(slot, subs);
-      const title = count > 1 ? `${label} Court ${c + 1}` : `${label} Court`;
-
-      html += `<div class="court-box">
-        <div class="court-top">
-          <strong>${title}</strong>
-          <span class="badge ${slice.length === 4 ? 'badge-green' : 'badge-gray'}">${slice.length === 4 ? 'Full 4/4' : `${slice.length}/4 Spots`}</span>
-        </div>
-        ${eligible ? `<div class="sub-ready-banner">✓ Sub Ready: ${getPlayer(eligible.playerId).name} can step in if someone drops</div>` : ''}
-        <div class="court-meta">
-          <span>Court #: <strong>${meta.courtNum || 'TBD'}</strong></span>
-          <span>Booked by: <strong>${meta.bookedBy || '—'}</strong></span>
-          <span class="badge ${meta.booked ? 'badge-green' : 'badge-amber'}">${meta.booked ? 'Booked ✓' : 'Pending Booking'}</span>
-          <div class="admin-only" style="gap:6px;align-items:center;flex-wrap:wrap;">
-            <input type="text" placeholder="e.g. Court 4" value="${meta.courtNum || ''}" onchange="updateMeta('${slot}', ${c}, 'courtNum', this.value)" />
-            <input type="text" placeholder="Booked by" value="${meta.bookedBy || ''}" onchange="updateMeta('${slot}', ${c}, 'bookedBy', this.value)" />
-            <button class="btn btn-sm" onclick="updateMeta('${slot}', ${c}, 'booked', ${!meta.booked})">${meta.booked ? 'Unbook' : 'Mark Booked'}</button>
-          </div>
-        </div>`;
-
-      for (let i = 0; i < 4; i++) {
-        const e = slice[i];
-        if (e) {
-          const p = getPlayer(e.playerId);
-          html += `<div class="slot-row">
-            <div class="slot-left">
-              <div class="slot-num">${i + 1}</div>
-              <div>
-                <div class="player-name">${p.name}</div>
-                <div class="player-tags">
-                  ${p.isOrganizer ? `<span class="badge badge-green">Organizer</span>` : ''}
-                  <span class="badge badge-blue">${weekData.slot2Enabled ? prefLabel(e.pref) : weekData.slot1Label}</span>
-                </div>
-              </div>
-            </div>
-            <button class="btn btn-sm btn-danger admin-only" onclick="dropOrSubOut('${p.id}', true)">Drop</button>
-          </div>`;
-        } else {
-          html += `<div class="slot-row">
-            <div class="slot-left">
-              <div class="slot-num empty">${i + 1}</div>
-              <div style="color:var(--muted);font-size:0.88rem;">Open Spot</div>
-            </div>
-          </div>`;
-        }
-      }
-      html += `</div>`;
-    }
-    el.innerHTML = html;
-  }
-  function renderSubs(subs) {
-    document.getElementById('subCountBadge').textContent = `${subs.length} Sub${subs.length === 1 ? '' : 's'} Waiting`;
-    const needed = 4 - (subs.length % 4);
-    const targetLabel = weekData.slot2Enabled ? weekData.slot2Label : weekData.slot1Label;
-    document.getElementById('expandNote').textContent =
-      subs.length === 0 ? `4 more players are needed to open an extra ${targetLabel} court.` :
-      `${needed === 4 ? 0 : needed} more player${needed === 1 ? '' : 's'} needed to open an extra ${targetLabel} court.`;
-
-    const el = document.getElementById('subQueueContainer');
-    if (subs.length === 0) {
-      el.innerHTML = `<div style="color:var(--muted);font-size:0.88rem;">No players currently in the sub queue.</div>`;
-      return;
-    }
-    el.innerHTML = subs.map((s, idx) => {
-      const p = getPlayer(s.playerId);
-      return `<div class="slot-row">
-        <div class="slot-left">
-          <strong>Sub #${idx + 1}: ${p.name}</strong>
-          <span class="badge badge-gray">${weekData.slot2Enabled ? prefLabel(s.pref) : weekData.slot1Label}</span>
-        </div>
-        <button class="btn btn-sm btn-danger admin-only" onclick="dropOrSubOut('${p.id}', true)">Remove</button>
-      </div>`;
-    }).join('');
-  }
-  function renderRoster() {
-    document.getElementById('rosterTitle').textContent = `🎾 Team Roster (${roster.length} Players)`;
-    const q = (document.getElementById('rosterSearch').value || '').toLowerCase();
-    const { c430, c600, subs } = getPartitioned();
-    const statusMap = {};
-    c430.forEach(e => statusMap[e.playerId] = { label: `In ${weekData.slot1Label}`, cls: 'badge-blue' });
-    c600.forEach(e => statusMap[e.playerId] = { label: `In ${weekData.slot2Label}`, cls: 'badge-green' });
-    subs.forEach(e => statusMap[e.playerId] = { label: 'Sub', cls: 'badge-amber' });
-
-    const list = roster.filter(p => p.name.toLowerCase().includes(q));
-    document.getElementById('rosterList').innerHTML = list.map(p => {
-      const st = statusMap[p.id];
-      return `<div class="roster-row">
-        <div>
-          <div style="font-weight:700;font-size:0.9rem;">${p.name}</div>
-          ${isAdmin ? `<div class="roster-phone">${p.phone}</div>` : ''}
-        </div>
-        <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
-          <span class="badge ${st ? st.cls : 'badge-gray'}">${st ? st.label : 'Available'}</span>
-          <button class="btn btn-sm admin-only" onclick="signUpPlayer('${p.id}', '430')">${weekData.slot1Label.replace(' PM','').replace(' AM','')}</button>
-          ${weekData.slot2Enabled ? `<button class="btn btn-sm admin-only" onclick="signUpPlayer('${p.id}', '600')">${weekData.slot2Label.replace(' PM','').replace(' AM','')}</button>
-          <button class="btn btn-sm admin-only" onclick="signUpPlayer('${p.id}', 'EITHER')">Either</button>` : ''}
-          ${!p.isOrganizer ? `<button class="btn btn-sm btn-danger admin-only" onclick="deletePlayer('${p.id}')">×</button>` : ''}
-        </div>
-      </div>`;
-    }).join('');
-  }
-
-  // Group Push Logic
-  function selectPreset(preset) {
-    activePreset = preset;
-    document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === preset));
-    document.getElementById('customLinkWrap').style.display = preset === 'ROLLCALL' || preset === 'SUN' ? 'block' : 'none';
-    updatePushPreview();
-  }
-  function getRecipients() {
-    const { c430, c600 } = getPartitioned();
-    if (activePreset === 'WED830') {
-      const inIds = new Set([...c430, ...c600].map(e => e.playerId));
-      return roster.filter(p => !p.isOrganizer && inIds.has(p.id) && p.phone);
-    }
-    return roster.filter(p => !p.isOrganizer && p.phone);
-  }
-  function updatePushPreview() {
-    const { c430, c600, subs } = getPartitioned();
-    const link = (document.getElementById('liveAppUrl').value || APP_URL).trim();
-    const dateStr = formatDateLabel(currentIso);
-    const fmt = arr => arr.length ? arr.map(e => getPlayer(e.playerId).name).join(', ') : 'Open';
-    const subStr = subs.length ? subs.map((s, i) => `#${i + 1} ${getPlayer(s.playerId).name}`).join(', ') : 'None';
-    const noteBlock = weekData.eventNote ? `${weekData.eventNote}\n\n` : '';
-    const timeSummary = weekData.slot2Enabled ? `${weekData.slot1Label}, ${weekData.slot2Label}, or Either` : `${weekData.slot1Label}`;
-    const line2 = weekData.slot2Enabled ? `\n• ${weekData.slot2Label} (${c600.length}/4): ${fmt(c600)}` : '';
-
-    const recips = getRecipients();
-    document.getElementById('recipSummary').textContent =
-      `Recipients: ${recips.length} Teammate${recips.length === 1 ? '' : 's'} (${activePreset === 'WED830' ? '"IN" Players Only' : 'All Players'})`;
-
-    const box = document.getElementById('pushBody');
-    if (activePreset === 'GENERAL') {
-      if (!box.value || box.value.includes('Old Mans Doubles')) {
-        box.value = `🎾 Hey guys — quick note about Old Mans Doubles:\n\n`;
-      }
-      return;
-    }
-    if (activePreset === 'SUN') {
-      box.value = `🎾 Callout — ${dateStr}\n${noteBlock}Sign yourself up live here (${timeSummary}):\n${link}\n\nSub required to drop out once confirmed on a court!`;
-    } else if (activePreset === 'WED830') {
-      box.value = `⏰ 8:30 AM Booking Alert (${dateStr})\n${noteBlock}Confirmed "IN" players — courts open at 9:00 AM! Reply here once booked with your court #.\n• ${weekData.slot1Label}: ${fmt(c430)}${line2}`;
-    } else if (activePreset === 'WED1000') {
-      box.value = `✅ Final Lineup — ${dateStr}\n${noteBlock}• ${weekData.slot1Label} (${c430.length}/4): ${fmt(c430)}${line2}\n• Sub Queue: ${subStr}\nLive board: ${link}`;
-    } else {
-      box.value = `🎾 Old Mans Doubles — ${dateStr}\n${noteBlock}• ${weekData.slot1Label} Court (${c430.length}/4): ${fmt(c430)}${line2}\n• Sub Queue: ${subStr}\n\nSign up or check live status:\n${link}`;
-    }
-  }
-  function sendSms() {
-    const phones = getRecipients().map(p => p.phone).join(',');
-    const body = encodeURIComponent(document.getElementById('pushBody').value);
-    window.location.href = `sms:${phones}?body=${body}`;
-  }
-  function sendWhatsApp() {
-    const body = encodeURIComponent(document.getElementById('pushBody').value);
-    window.open(`https://api.whatsapp.com/send?text=${body}`, '_blank');
-  }
-  async function copyPushText() {
-    try {
-      await navigator.clipboard.writeText(document.getElementById('pushBody').value);
-      showToast('Copied! Paste into your group text thread.');
-    } catch (e) {
-      showToast('Copy failed — select text manually.');
-    }
-  }
-
-  // Boot
-  document.getElementById('calSun').href = makeCalLink('Old Mans Doubles: Sun 6 PM Callout', 'Send weekly callout', 'SU');
-  document.getElementById('calWed830').href = makeCalLink('Old Mans Doubles: Wed 8:30 AM Booking Alert', 'Send booking reminder to IN players', 'WE');
-  document.getElementById('calWed900').href = makeCalLink('Old Mans Doubles: Wed 9:00 AM Reserve Courts', 'Book Thursday courts', 'WE');
-  document.getElementById('calWed1000').href = makeCalLink('Old Mans Doubles: Wed 10:00 AM Final Lineup', 'Publish final Thursday lineup', 'WE');
-
-  initAdminVisibility();
-  (async () => {
-    await loadRosterFromFirebase();
-    await loadWeekFromFirebase(currentIso);
-  })();
-</script>
-</body>
-</html>
+    const { c430, c600, subs } = getPartitioned
